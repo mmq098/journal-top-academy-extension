@@ -1,0 +1,272 @@
+
+
+html.je-theme:not(.je-login-ui) {
+  --je-paper: #f3f5f7;
+  --je-card: #ffffff;
+  --je-line: #e3e7eb;
+  --je-accent: #188194;
+  --je-nav: #213347;
+}
+
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .wrap,
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .wrapper {
+  background: var(--je-paper) !important;
+}
+
+html.je-theme:not(.je-login-ui) .sidebar {
+  background-image: none !important;
+  background-color: var(--je-nav) !important;
+}
+
+html.je-theme:not(.je-login-ui) .sidebar-content {
+  background: var(--je-nav) !important;
+}
+
+html.je-theme:not(.je-login-ui) .sidebar a.active {
+  color: var(--je-accent) !important;
+  box-shadow: inset 3px 0 0 var(--je-accent);
+}
+
+html.je-theme:not(.je-login-ui) .top-panel {
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--je-line);
+}
+
+html.je-custom-bg:not(.je-login-ui) .navbar.top-panel {
+  position: relative;
+  z-index: 40 !important;
+  background: rgba(255, 255, 255, 0.28) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .wrap-counts {
+  background: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .homeworks-content,
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .history-content,
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .payments-content,
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .rating-content,
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .exams-content {
+  background: var(--je-card);
+  border: 1px solid var(--je-line);
+  border-radius: 8px;
+  padding: 4px 16px 8px;
+}
+
+html.je-theme:not(.je-login-ui) .count-holder.items {
+  background: transparent !important;
+  border-top: 1px solid var(--je-line);
+  border-radius: 0;
+}
+
+html.je-custom-bg:not(.je-login-ui) .wrap,
+html.je-custom-bg:not(.je-login-ui) .wrapper {
+  background: transparent !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .inner {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .inner .header-title-block,
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .inner .title,
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .inner .progress-info-title,
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .inner .expired,
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .inner .more-info,
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .inner .more-info a {
+  color: #fff !important;
+  border-bottom-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .inner .homeworks-content,
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .inner .history-content,
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .inner .payments-content,
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .inner .progress-content,
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .inner .rating-content,
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .inner .exams-content,
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .inner .count-holder.items {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section hw-item .active-counter {
+  display: inline-block !important;
+  width: fit-content;
+  margin: 8px 0;
+  padding: 5px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #fff !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section hw-item .active-counter span {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .item {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .item .item-header,
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .item .item-image {
+  background-color: transparent !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .item .on-hover {
+  z-index: 2;
+  animation: je-hover-in 0.2s ease;
+}
+
+@keyframes je-hover-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .item:hover .count-expired,
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .item:hover .count-checked {
+  visibility: hidden;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .homework-item {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .homework-item:hover {
+  z-index: 40 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .item .all-name-spec {
+  z-index: 50 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .item .info-content {
+  z-index: 40 !important;
+  animation: je-info-in 0.2s ease;
+}
+
+@keyframes je-info-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .item .item-footer {
+  border-bottom-left-radius: 15px !important;
+  border-bottom-right-radius: 15px !important;
+}
+
+html.je-custom-bg bs-tooltip-container.counts-tooltip:not(.counts-tooltip--width500),
+html.je-custom-bg .tooltip.counts-tooltip:not(.counts-tooltip--width500) {
+  position: absolute !important;
+  z-index: 5000 !important;
+  width: max-content !important;
+  max-width: 240px !important;
+}
+
+html.je-custom-bg .tooltip.counts-tooltip:not(.counts-tooltip--width500) .tooltip-inner,
+html.je-custom-bg bs-tooltip-container.counts-tooltip:not(.counts-tooltip--width500) .tooltip-inner {
+  min-width: 0 !important;
+  max-width: 240px !important;
+  width: auto !important;
+  padding: 12px 14px !important;
+  background: #fff !important;
+  color: #1c2430 !important;
+  border: none !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 24px rgba(20, 32, 48, 0.18) !important;
+  animation: je-tip-in 0.16s ease;
+}
+
+html.je-custom-bg .tooltip.counts-tooltip:not(.counts-tooltip--width500) .tooltip-title,
+html.je-custom-bg bs-tooltip-container.counts-tooltip:not(.counts-tooltip--width500) .tooltip-title {
+  display: block;
+  margin-bottom: 4px;
+  color: #188194 !important;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+html.je-custom-bg .tooltip.counts-tooltip:not(.counts-tooltip--width500) a,
+html.je-custom-bg bs-tooltip-container.counts-tooltip:not(.counts-tooltip--width500) a {
+  color: #188194 !important;
+  font-weight: 700;
+}
+
+@keyframes je-tip-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.tooltip.counts-tooltip--width500 .tooltip-inner,
+bs-tooltip-container.counts-tooltip--width500 .tooltip-inner {
+  animation: je-profile-in 0.2s ease;
+}
+
+@keyframes je-profile-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html.je-hide-ads .stories,
+html.je-hide-ads .top-panel__my-class,
+html.je-hide-ads .top-panel__social {
+  display: none !important;
+}
+
+html.je-hide-homework-help .homework-help {
+  display: none !important;
+}
+
+html.je-hide-news-item .news-item,
+html.je-hide-rewards-item .rewards-item,
+html.je-hide-feedback-item .feedback-item,
+html.je-hide-portfolio-item .portfolio-item,
+html.je-hide-faq-item .faq-item,
+html.je-hide-contacts-item .contacts-item,
+html.je-hide-signal-item .signal-item,
+html.je-hide-complaints .complaints,
+html.je-hide-vacancy-item .vacancy-item,
+html.je-hide-meal-item .meal-item,
+html.je-hide-food-pay-item .food-pay-item,
+html.je-hide-manual-item .manual-item {
+  display: none !important;
+}

@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Журнал Top Academy",
+    "description": "Название расширения"
+  },
+  "extDescription": {
+    "message": "Браузерное расширение для журнала колледжа journal.top-academy.ru. Базовая основа для будущих функций.",
+    "description": "Описание расширения"
+  },
+  "actionTitle": {
+    "message": "Журнал Top Academy",
+    "description": "Подсказка на иконке расширения"
+  }
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Журнал Top Academy</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="hdr">
+      <div class="logo">
+        <img src="../icons/icon128.png" alt="" width="28" height="28" />
+        <div>
+          <h1>Журнал Top Academy</h1>
+          <p class="sub" id="version">v0.1.0</p>
+        </div>
+      </div>
+      <label class="switch" title="Включить/выключить расширение">
+        <input type="checkbox" id="enabled" />
+        <span class="track"></span>
+      </label>
+    </header>
+
+    <main class="body">
+      <section class="card" id="status">
+        <div class="row">
+          <span class="dot" id="statusDot"></span>
+          <div>
+            <div class="k" id="statusTitle">Проверка…</div>
+            <div class="v" id="statusText">Определяем текущую вкладку</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="pageInfo" hidden>
+        <div class="k">Текущая страница</div>
+        <div class="v" id="pageLabel">—</div>
+        <div class="muted" id="pageUrl"></div>
+      </section>
+
+      <section class="grid">
+        <button class="btn" id="openJournal"><span class="ic">↗</span> Открыть журнал</button>
+        <button class="btn" id="openOptions"><span class="ic">⚙</span> Настройки</button>
+        <button class="btn ghost" id="reloadContent"><span class="ic">↻</span> Обновить</button>
+        <button class="btn ghost" id="resetData"><span class="ic">⌫</span> Сброс данных</button>
+      </section>
+
+      <section class="card muted small">
+        Тема, фон, реклама и лишние кнопки — в настройках.
+      </section>
+    </main>
+
+    <footer class="ftr"><span id="lastSeen"></span></footer>
+
+    <script src="../lib/storage.js"></script>
+    <script src="../lib/messaging.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

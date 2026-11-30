@@ -1,0 +1,214 @@
+
+
+html.je-login-pending {
+  background-color: #1a2420 !important;
+  background-image: url("../assets/login-bg.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+html.je-login-pending body {
+  visibility: hidden !important;
+}
+
+html.je-login-ui,
+html.je-login-ui *,
+html.je-login-ui *::before,
+html.je-login-ui *::after {
+  box-sizing: border-box;
+}
+
+html.je-login-ui,
+html.je-login-ui body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #fff;
+}
+
+html.je-login-ui body > *:not(#je-login-root):not(#je-bg-layer) {
+  display: none !important;
+}
+
+html.je-login-ui #je-login-root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+html.je-login-ui body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #1a2420;
+  background-image: url("../assets/login-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 20px;
+}
+
+html.je-login-ui .card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100%;
+  max-width: 370px;
+  padding: 36px 34px 30px;
+  text-align: center;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+html.je-login-ui h1 {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+html.je-login-ui .subtitle {
+  font-size: 16px;
+  margin: 0 0 36px;
+}
+
+html.je-login-ui .input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  margin: 0 0 18px;
+  font-size: 16px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+html.je-login-ui .input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+html.je-login-ui .input:focus {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+html.je-login-ui .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  margin: 4px 0 16px;
+}
+html.je-login-ui .row label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+html.je-login-ui .row input {
+  width: 16px;
+  height: 16px;
+  accent-color: #fff;
+}
+html.je-login-ui .row a {
+  color: #fff;
+  text-decoration: none;
+}
+html.je-login-ui .row a:hover {
+  text-decoration: underline;
+}
+
+html.je-login-ui .lang {
+  display: inline-flex !important;
+  width: max-content !important;
+  max-width: 100%;
+  flex: 0 0 auto !important;
+  align-self: center !important;
+  margin-top: 22px;
+  margin-left: auto;
+  margin-right: auto;
+  background: #2b2d31;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  overflow: hidden;
+}
+html.je-login-ui .lang button {
+  width: auto !important;
+  flex: 0 0 auto !important;
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #c9cbd0;
+  background: transparent;
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+html.je-login-ui .lang button:last-child {
+  border-right: none;
+}
+html.je-login-ui .lang button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+html.je-login-ui .lang button.active {
+  background: #4a4d52;
+  color: #fff;
+}
+
+html.je-login-ui [hidden] {
+  display: none !important;
+}
+
+html.je-login-ui .je-error {
+  color: #ffe1e1;
+  font-size: 14px;
+  line-height: 1.35;
+  margin: 0 0 14px;
+}
+
+html.je-login-ui .je-ok {
+  color: #e8ffe9;
+  font-size: 14px;
+  line-height: 1.35;
+  margin: 0 0 14px;
+}
+
+html.je-login-ui .back {
+  font-size: 14px;
+  margin: 18px 0 0;
+}
+html.je-login-ui .back a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+html.je-login-ui .back a:hover {
+  text-decoration: underline;
+}
+
+html.je-login-ui .btn-login {
+  width: 100%;
+  height: 48px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+  background: #fff;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+html.je-login-ui .btn-login:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+html.je-login-ui .btn-login:active {
+  transform: translateY(0);
+}
+

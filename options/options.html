@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Настройки расширения</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="hdr">
+        <img src="../icons/icon128.png" alt="" width="36" height="36" />
+        <div>
+          <h1>Настройки</h1>
+          <p class="sub">Журнал Top Academy · <span id="version"></span></p>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>Тема журнала</h2>
+        <label class="row">
+          <span class="label">Спокойное оформление<br /><small class="muted">Ровный фон, тёмное меню, белые блоки</small></span>
+          <input type="checkbox" id="journalTheme" />
+        </label>
+        <div class="field">
+          <span class="label">Свой фон</span>
+          <p class="muted">Картинка растягивается на всю ширину и высоту экрана.</p>
+          <div class="bg-row">
+            <div class="preview" id="bgPreview"></div>
+            <div class="bg-actions">
+              <label class="btn">
+                Выбрать картинку
+                <input type="file" id="bgFile" accept="image/*" hidden />
+              </label>
+              <button type="button" class="btn ghost" id="bgClear">Убрать фон</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Что убрать</h2>
+        <label class="row">
+          <span class="label">Реклама<br /><small class="muted">Истории вверху главной, блок «Классио» и значок MAX в шапке</small></span>
+          <input type="checkbox" id="hideAds" />
+        </label>
+        <label class="row">
+          <span class="label">«Нужна помощь с домашним заданием?»<br /><small class="muted">Красная кнопка на странице домашних заданий</small></span>
+          <input type="checkbox" id="hideHomeworkHelp" />
+        </label>
+        <fieldset class="nav-list">
+          <legend>Лишние кнопки меню</legend>
+          <p class="muted">Отмеченные пункты скрываются в боковом меню. Расписание, оценки, ДЗ и оплата остаются.</p>
+          <div id="navChecks"></div>
+        </fieldset>
+      </section>
+
+      <section class="card">
+        <h2>Расширение</h2>
+        <label class="row">
+          <span class="label">Расширение включено</span>
+          <input type="checkbox" id="enabled" />
+        </label>
+        <label class="row">
+          <span class="label">Свой экран входа</span>
+          <input type="checkbox" id="customLoginUI" />
+        </label>
+      </section>
+
+      <div class="bar">
+        <button id="save" class="btn primary" type="button">Сохранить</button>
+        <button id="reset" class="btn ghost" type="button">Сбросить</button>
+        <span class="status" id="status"></span>
+      </div>
+    </main>
+
+    <script src="../lib/storage.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

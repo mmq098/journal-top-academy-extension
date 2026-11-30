@@ -1,0 +1,92 @@
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f3f5f7;
+  color: #212529;
+}
+.wrap { max-width: 640px; margin: 0 auto; padding: 28px 16px 40px; }
+.hdr { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.hdr img { border-radius: 8px; }
+.hdr h1 { font-size: 22px; margin: 0; font-weight: 700; }
+.hdr .sub { margin: 2px 0 0; color: #5c656b; font-size: 13px; }
+
+.card {
+  background: #fff;
+  border: 1px solid #e3e7eb;
+  border-radius: 8px;
+  padding: 16px 18px 8px;
+  margin-bottom: 14px;
+}
+.card h2 { margin: 0 0 4px; font-size: 15px; }
+
+.row, .field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid #eef1f3;
+}
+.field { align-items: flex-start; flex-direction: column; }
+.row:first-of-type, .card h2 + .row { border-top: none; }
+.label { font-size: 14px; }
+.muted { color: #5c656b; font-size: 13px; margin: 4px 0 0; display: block; }
+
+input[type="checkbox"] { width: 16px; height: 16px; accent-color: #188194; }
+
+.bg-row { display: flex; gap: 14px; align-items: center; margin-top: 10px; }
+.preview {
+  width: 120px;
+  height: 72px;
+  border: 1px solid #e3e7eb;
+  border-radius: 8px;
+  background-color: #f3f5f7;
+  background-position: 0 0;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  flex: none;
+}
+.bg-actions { display: flex; flex-direction: column; gap: 8px; }
+
+.nav-list {
+  border: none;
+  margin: 4px 0 10px;
+  padding: 0;
+}
+.nav-list legend {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 0;
+}
+.checks { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; margin-top: 8px; }
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.bar { display: flex; align-items: center; gap: 10px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid #cfd5da;
+  background: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  color: inherit;
+}
+.btn.primary { background: #188194; color: #fff; border-color: #188194; }
+.btn.ghost { background: transparent; }
+.status { font-size: 13px; color: #188194; }
+@media (max-width: 520px) {
+  .checks { grid-template-columns: 1fr; }
+}

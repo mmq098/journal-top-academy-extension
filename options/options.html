@@ -12,7 +12,7 @@
         <img src="../icons/icon128.png" alt="" width="36" height="36" />
         <div>
           <h1>Настройки</h1>
-          <p class="sub">Журнал Top Academy · <span id="version"></span></p>
+          <p class="sub">Journal Top Academy · <span id="version"></span></p>
         </div>
       </header>
 
@@ -41,7 +41,7 @@
       <section class="card">
         <h2>Что убрать</h2>
         <label class="row">
-          <span class="label">Реклама<br /><small class="muted">Истории вверху главной, блок «Классио» и значок MAX в шапке</small></span>
+          <span class="label">Реклама<br /><small class="muted">Истории вверху главной, блок «Классио»</small></span>
           <input type="checkbox" id="hideAds" />
         </label>
         <label class="row">
@@ -50,9 +50,17 @@
         </label>
         <fieldset class="nav-list">
           <legend>Лишние кнопки меню</legend>
-          <p class="muted">Отмеченные пункты скрываются в боковом меню. Расписание, оценки, ДЗ и оплата остаются.</p>
+          <p class="muted">Отмеченные пункты скрываются в боковом меню.</p>
           <div id="navChecks"></div>
         </fieldset>
+      </section>
+
+      <section class="card">
+        <h2>Оценка занятий</h2>
+        <label class="row">
+          <span class="label">Ставить автоматически<br /><small class="muted">5 звёзд и отправка окна «Оцените занятие»</small></span>
+          <input type="checkbox" id="autoRateLessons" />
+        </label>
       </section>
 
       <section class="card">
@@ -62,7 +70,7 @@
           <input type="checkbox" id="enabled" />
         </label>
         <label class="row">
-          <span class="label">Свой экран входа</span>
+          <span class="label">Новый интерфейс входа</span>
           <input type="checkbox" id="customLoginUI" />
         </label>
       </section>

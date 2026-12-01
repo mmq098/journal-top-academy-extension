@@ -71,6 +71,7 @@ async function load() {
   $("journalTheme").checked = s.journalTheme !== false;
   $("hideAds").checked = !!s.hideAds;
   $("hideHomeworkHelp").checked = !!s.hideHomeworkHelp;
+  $("autoRateLessons").checked = s.autoRateLessons !== false;
   customBackground = s.customBackground || "";
   showPreview(customBackground);
   renderChecks(s.hiddenNav);
@@ -88,6 +89,7 @@ function collect() {
     journalTheme: $("journalTheme").checked,
     hideAds: $("hideAds").checked,
     hideHomeworkHelp: $("hideHomeworkHelp").checked,
+    autoRateLessons: $("autoRateLessons").checked,
     customBackground,
     hiddenNav,
   };

@@ -1,4 +1,4 @@
-# Журнал Top Academy — браузерное расширение
+# Journal Top Academy — браузерное расширение
 
 Расширения для журнала колледжа
 [journal.top-academy.ru](https://journal.top-academy.ru/). Структура подготовлена

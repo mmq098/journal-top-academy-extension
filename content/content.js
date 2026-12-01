@@ -243,12 +243,58 @@
     true
   );
 
+  let autoRateOn = false;
+  let autoRateTimer = 0;
+  let autoRateSent = "";
+
+  function ensureAutoRate() {
+    autoRateOn = document.documentElement.classList.contains("je-auto-rate");
+    if (!autoRateOn) {
+      clearTimeout(autoRateTimer);
+      autoRateTimer = 0;
+      autoRateSent = "";
+      return;
+    }
+    if (!autoRateTimer) autoRateTimer = setTimeout(runAutoRate, 200);
+  }
+
+  function runAutoRate() {
+    autoRateTimer = 0;
+    if (!autoRateOn) return;
+    const root = document.querySelector(".modal-content .eval-counter");
+    const modal = root && root.closest(".modal-content");
+    if (!modal) {
+      autoRateSent = "";
+      autoRateTimer = setTimeout(runAutoRate, 500);
+      return;
+    }
+    const stars = modal.querySelectorAll("rating .bs-rating-star");
+    const fifth = stars[4] || stars[stars.length - 1];
+    if (fifth && !fifth.classList.contains("active")) {
+      fifth.click();
+      autoRateTimer = setTimeout(runAutoRate, 220);
+      return;
+    }
+    const buttons = modal.querySelectorAll(".confirm-evaluation button");
+    const go = buttons[buttons.length - 1];
+    const counter = (root.textContent || "").replace(/\s+/g, " ").trim();
+    const title = ((modal.querySelector(".rating-block h4") || {}).textContent || "").trim();
+    const key = counter + "|" + title + "|" + buttons.length;
+    if (go && autoRateSent !== key) {
+      autoRateSent = key;
+      go.click();
+    }
+    autoRateTimer = setTimeout(runAutoRate, 800);
+  }
+
   function applyJournalSettings(settings) {
     const html = document.documentElement;
     const on = settings.enabled !== false;
     html.classList.toggle("je-theme", on && settings.journalTheme !== false);
     html.classList.toggle("je-hide-ads", on && !!settings.hideAds);
     html.classList.toggle("je-hide-homework-help", on && !!settings.hideHomeworkHelp);
+    html.classList.toggle("je-auto-rate", on && settings.autoRateLessons !== false);
+    ensureAutoRate();
     const bg = on && settings.customBackground ? settings.customBackground : "";
     html.classList.toggle("je-custom-bg", !!bg);
     html.style.removeProperty("--je-user-bg");

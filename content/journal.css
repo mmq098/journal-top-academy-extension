@@ -116,6 +116,107 @@ html.je-custom-bg:not(.je-login-ui) .homeworks-section hw-item .active-counter s
   color: #fff !important;
 }
 
+html.je-custom-bg:not(.je-login-ui) p.title.text-uppercase.font-weight-bold,
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .homeworks-navigation .all-task,
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .homeworks-navigation .float-right {
+  display: inline-block !important;
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px 12px !important;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #fff !important;
+  border-bottom: none !important;
+  line-height: 1.35 !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .homeworks-navigation .all-task {
+  flex: 0 0 auto !important;
+  align-self: center;
+  margin-left: 64px;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .homeworks-navigation .next-page {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  max-width: none !important;
+  margin-left: auto !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .homeworks-navigation .float-right {
+  float: none !important;
+  margin-top: 0;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .select-block .ng-select,
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .select-block .ng-select-container {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .select-block .ng-value-container {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 25px !important;
+  color: #fff !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .select-block .ng-value,
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .select-block .ng-placeholder,
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .select-block .ng-input > input {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .select-block .ng-input > input::placeholder {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .select-block .ng-select-container:before {
+  border-top-color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .select-block .ng-dropdown-panel {
+  background: rgba(22, 32, 40, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .select-block .ng-option {
+  background: transparent !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .select-block .ng-option:hover,
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .select-block .ng-option-selected {
+  background: rgba(24, 129, 148, 0.55) !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .select-block .ng-option:first-child {
+  border-top-left-radius: 11px !important;
+  border-top-right-radius: 11px !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .select-block .ng-option:last-child {
+  border-bottom-left-radius: 11px !important;
+  border-bottom-right-radius: 11px !important;
+}
+
 html.je-custom-bg:not(.je-login-ui) .homeworks-section .item {
   background-color: rgba(255, 255, 255, 0.14) !important;
   border: 1px solid rgba(255, 255, 255, 0.28) !important;
@@ -269,4 +370,1102 @@ html.je-hide-meal-item .meal-item,
 html.je-hide-food-pay-item .food-pay-item,
 html.je-hide-manual-item .manual-item {
   display: none !important;
+}
+
+html.je-auto-rate .modal:has(.eval-counter),
+html.je-auto-rate:has(.eval-counter) .modal-backdrop {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
+  color: #fff !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .modal-body,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) h3,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) h4,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .eval-counter,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .eval-teacher,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .eval-lesson,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .eval-date,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .additional-text,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .bonus-text,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .comment-block,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .comment-block p {
+  background: transparent !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .rating-block {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .comment-block-textarea {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .comment-block-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .count-wrap {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .app-tags-input-item {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: 10px !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .app-tags-input-item.active {
+  background: rgba(24, 129, 148, 0.55) !important;
+  border-color: rgba(255, 255, 255, 0.7) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .rating-star svg polygon.empty {
+  fill: rgba(255, 255, 255, 0.28) !important;
+  stroke: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .confirm-evaluation .btn-default {
+  background: #188194 !important;
+  border: none !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .title-block:has(.title-schedule) {
+  align-items: center;
+}
+
+html.je-custom-bg:not(.je-login-ui) .title-block:has(.title-schedule) > div {
+  width: auto !important;
+  gap: 12px;
+}
+
+html.je-custom-bg:not(.je-login-ui) .title-block .next-page {
+  color: rgba(255, 255, 255, 0.82) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .title-block .title-schedule {
+  display: inline-block !important;
+  width: fit-content;
+  padding: 5px 12px !important;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #fff !important;
+  border-bottom: none !important;
+  line-height: 1.35 !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .schedule-section .content-schedule,
+html.je-custom-bg:not(.je-login-ui) .schedule-section .content-events {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
+  color: #fff !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .schedule-section .mount,
+html.je-custom-bg:not(.je-login-ui) .schedule-section .current-date__name,
+html.je-custom-bg:not(.je-login-ui) .schedule-section .lessons,
+html.je-custom-bg:not(.je-login-ui) .schedule-section .lessons .less-name {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .schedule-section .mount-cont img {
+  filter: brightness(0) invert(1);
+}
+
+html.je-custom-bg:not(.je-login-ui) .schedule-section .week .day {
+  border-radius: 10px !important;
+  background: rgba(24, 129, 148, 0.82) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .schedule-section .day-holder {
+  background: transparent !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .schedule-section .day-holder .day {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .schedule-section .day-holder .has-day {
+  background: rgba(24, 129, 148, 0.5) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .schedule-section .day-holder .not-days {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: rgba(255, 255, 255, 0.42) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .schedule-section .day-holder .is-today {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 2px solid #19c3e0 !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .schedule-section .day-holder .day .active-day {
+  background: rgba(25, 195, 224, 0.78) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .schedule-section .day-holder .has-day--of-week {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .schedule-section .lessons .time,
+html.je-custom-bg:not(.je-login-ui) .schedule-section .lessons .place,
+html.je-custom-bg:not(.je-login-ui) .schedule-section .lessons .name-teacher {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .schedule-section .time::before,
+html.je-custom-bg:not(.je-login-ui) .mobile-weekly-schedule .time::before {
+  filter: brightness(0) invert(1);
+}
+
+html.je-custom-bg:not(.je-login-ui) .schedule-section .weekly-schedule__count,
+html.je-custom-bg:not(.je-login-ui) .mobile-weekly-schedule__number-lesson {
+  border-radius: 10px !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .schedule-section .weekly-schedule__mobile-date,
+html.je-custom-bg:not(.je-login-ui) .mobile-weekly-schedule__date {
+  border-radius: 10px !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .mobile-weekly-schedule__lesson {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .schedule-section .choice-by-time-frame__button {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .schedule-section .choice-by-time-frame__button:hover,
+html.je-custom-bg:not(.je-login-ui) .schedule-section .choice-by-time-frame__button--active {
+  background: #188194 !important;
+  border-color: #188194 !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .schedule-section .current-date__date {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 10px !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .schedule-section .current-date__button {
+  border-radius: 10px !important;
+  background: #188194 !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.on-hover),
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.on-hover-evnts) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal .on-hover,
+html.je-custom-bg:not(.je-login-ui) .on-hover-evnts {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-top: 3px solid #188194 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
+  color: #fff !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal .on-hover .modal-title,
+html.je-custom-bg:not(.je-login-ui) .modal .on-hover .close,
+html.je-custom-bg:not(.je-login-ui) .on-hover-evnts .modal-title,
+html.je-custom-bg:not(.je-login-ui) .on-hover-evnts .close {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal .on-hover .lessons,
+html.je-custom-bg:not(.je-login-ui) .on-hover-evnts .lessons {
+  border-left-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal .on-hover .lessons span,
+html.je-custom-bg:not(.je-login-ui) .on-hover-evnts .lessons span {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal .on-hover .lessons .less-name,
+html.je-custom-bg:not(.je-login-ui) .on-hover-evnts .lessons .less-name {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal .on-hover .lessons .time-place::before,
+html.je-custom-bg:not(.je-login-ui) .on-hover-evnts .lessons .time-place::before {
+  filter: brightness(0) invert(1);
+}
+
+html.je-custom-bg:not(.je-login-ui) bs-datepicker-container .bs-datepicker {
+  background: rgba(22, 32, 40, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 16px !important;
+  color: #fff !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+html.je-custom-bg:not(.je-login-ui) bs-datepicker-container .bs-datepicker-body,
+html.je-custom-bg:not(.je-login-ui) bs-datepicker-container .bs-datepicker-body table td span {
+  color: #fff !important;
+  background: transparent;
+}
+
+html.je-custom-bg:not(.je-login-ui) bs-datepicker-container .bs-datepicker-body table td.is-other-month span {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) bs-datepicker-container .bs-datepicker-head,
+html.je-custom-bg:not(.je-login-ui) bs-datepicker-container .bs-datepicker-body table td span.selected {
+  background: #188194 !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .content-progress {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
+  color: #fff !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .header,
+html.je-custom-bg:not(.je-login-ui) .progress-section .description,
+html.je-custom-bg:not(.je-login-ui) .progress-section .middle-count,
+html.je-custom-bg:not(.je-login-ui) .progress-section .progress-info-title,
+html.je-custom-bg:not(.je-login-ui) .progress-section .progress-info-common .num,
+html.je-custom-bg:not(.je-login-ui) .progress-section .show-more {
+  color: #fff !important;
+  border-bottom-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .progress-info-common .not-active span {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .exams-table .body-list:nth-child(2n) {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .exams-table .body-list .grade span,
+html.je-custom-bg:not(.je-login-ui) .progress-section .quarter__grade {
+  background: #188194 !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .upload-file label,
+html.je-custom-bg:not(.je-login-ui) .progress-section .download-file a,
+html.je-custom-bg:not(.je-login-ui) .progress-section .download-file span {
+  background: #188194 !important;
+  border-radius: 12px !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .lessons-by-subjects th,
+html.je-custom-bg:not(.je-login-ui) .progress-section .lessons-by-subjects td {
+  background: transparent !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .lessons-by-subjects th {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .lessons-by-subjects__average-score {
+  border-radius: 8px !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .all-less .lessons,
+html.je-custom-bg:not(.je-login-ui) .progress-section .lessons-by-subjects__grade {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .all-less .lessons .date,
+html.je-custom-bg:not(.je-login-ui) .progress-section .lessons-by-subjects__date {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .all-less .pass,
+html.je-custom-bg:not(.je-login-ui) .progress-section .lessons-by-subjects__grade.pass {
+  background: #ffd5eb !important;
+  color: #29313f !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .all-less .lateness,
+html.je-custom-bg:not(.je-login-ui) .progress-section .lessons-by-subjects__grade.lateness {
+  background: #f7f194 !important;
+  color: #29313f !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .all-less .pass .date,
+html.je-custom-bg:not(.je-login-ui) .progress-section .all-less .lateness .date,
+html.je-custom-bg:not(.je-login-ui) .progress-section .lessons-by-subjects__grade.pass .lessons-by-subjects__date,
+html.je-custom-bg:not(.je-login-ui) .progress-section .lessons-by-subjects__grade.lateness .lessons-by-subjects__date {
+  color: #29313f !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .item,
+html.je-custom-bg:not(.je-login-ui) .progress-section .content-progress,
+html.je-custom-bg:not(.je-login-ui) .progress-section .main-block,
+html.je-custom-bg:not(.je-login-ui) .progress-section .block-day,
+html.je-custom-bg:not(.je-login-ui) .progress-section .all-less {
+  position: relative;
+  overflow: visible !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .item:has(.main-block),
+html.je-custom-bg:not(.je-login-ui) .progress-section .item:has(.all-less) {
+  z-index: 3 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .item:has(hw-graph):not(:has(.main-block)),
+html.je-custom-bg:not(.je-login-ui) .progress-section hw-graph,
+html.je-custom-bg:not(.je-login-ui) .progress-section hw-graph .item,
+html.je-custom-bg:not(.je-login-ui) .progress-section hw-graph .content-progress,
+html.je-custom-bg:not(.je-login-ui) .progress-section .score,
+html.je-custom-bg:not(.je-login-ui) .progress-section .graph,
+html.je-custom-bg:not(.je-login-ui) .progress-section .svg-wrap-progress {
+  position: relative;
+  z-index: 0 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .main-block,
+html.je-custom-bg:not(.je-login-ui) .progress-section .all-less,
+html.je-custom-bg:not(.je-login-ui) .progress-section .lessons-by-subjects {
+  z-index: 2;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .item:has(.lessons:hover),
+html.je-custom-bg:not(.je-login-ui) .progress-section .item:has(.lessons-by-subjects__grade:hover),
+html.je-custom-bg:not(.je-login-ui) .progress-section .content-progress:has(.lessons:hover),
+html.je-custom-bg:not(.je-login-ui) .progress-section .content-progress:has(.lessons-by-subjects__grade:hover) {
+  z-index: 30 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .all-less .lessons:hover,
+html.je-custom-bg:not(.je-login-ui) .progress-section .lessons-by-subjects__grade:hover {
+  z-index: 40 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .info-content {
+  background: #fff !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 24px rgba(20, 32, 48, 0.18) !important;
+  color: #1c2430 !important;
+  z-index: 80 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .info-content .header-info,
+html.je-custom-bg:not(.je-login-ui) .progress-section .info-content p,
+html.je-custom-bg:not(.je-login-ui) .progress-section .info-content p span,
+html.je-custom-bg:not(.je-login-ui) .progress-section .info-content div {
+  color: #1c2430 !important;
+  border-bottom-color: #e3e7eb !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .ng-select,
+html.je-custom-bg:not(.je-login-ui) .progress-section .ng-select-container,
+html.je-custom-bg:not(.je-login-ui) .progress-section .ui-select-container {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .ng-value-container,
+html.je-custom-bg:not(.je-login-ui) .progress-section .ui-select-toggle {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 25px !important;
+  color: #fff !important;
+  overflow: hidden !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .ui-select-search {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 25px !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .ng-value,
+html.je-custom-bg:not(.je-login-ui) .progress-section .ng-placeholder,
+html.je-custom-bg:not(.je-login-ui) .progress-section .ui-select-toggle .pull-left,
+html.je-custom-bg:not(.je-login-ui) .progress-section .ui-select-placeholder {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .ng-select-container:before {
+  border-top-color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .ng-dropdown-panel,
+html.je-custom-bg:not(.je-login-ui) .progress-section .ui-select-choices {
+  background: rgba(22, 32, 40, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  overflow: hidden !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .ng-option,
+html.je-custom-bg:not(.je-login-ui) .progress-section .ui-select-choices a {
+  background: transparent !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .progress-section .ng-option:hover,
+html.je-custom-bg:not(.je-login-ui) .progress-section .ng-option-selected,
+html.je-custom-bg:not(.je-login-ui) .progress-section .ui-select-choices a:hover {
+  background: rgba(24, 129, 148, 0.55) !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .svg-wrap-progress svg .axis .tick text,
+html.je-custom-bg:not(.je-login-ui) .svg-wrap-attendance svg .axis .tick text {
+  fill: rgba(255, 255, 255, 0.78) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .svg-wrap-progress svg .axis .tick .grid-line,
+html.je-custom-bg:not(.je-login-ui) .svg-wrap-attendance svg .axis .tick .grid-line {
+  stroke: rgba(255, 255, 255, 0.35) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .svg-wrap-progress .tooltip,
+html.je-custom-bg:not(.je-login-ui) .svg-wrap-attendance .tooltip,
+html.je-custom-bg:not(.je-login-ui) .tooltip-achieve {
+  background: #fff !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 24px rgba(20, 32, 48, 0.18) !important;
+  color: #1c2430 !important;
+}
+
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .materials-section .libs-nav ul li,
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .section-libs .books-block,
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .section-video .video-block,
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .section-article .article-block,
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .section-tests .test-block-index,
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .section-work .work-block,
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .sections-lessons .lessons-block {
+  background: var(--je-card) !important;
+  border: 1px solid var(--je-line) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .materials-section .libs-nav ul .active {
+  border-left: 3px solid var(--je-accent) !important;
+}
+
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .materials-section .libs-nav ul .active a {
+  color: var(--je-accent) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .materials-section,
+html.je-custom-bg:not(.je-login-ui) .materials-section .libs-nav a,
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .part-library .library-content,
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .part-library .library-content a {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .part-library .library-newest {
+  color: #1bd2c7 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .vpn-warning,
+html.je-custom-bg:not(.je-login-ui) .footer-warning {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
+  color: #fff !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .vpn-warning a,
+html.je-custom-bg:not(.je-login-ui) .footer-warning a {
+  color: #19c3e0 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .title-group .item-checkbox,
+html.je-custom-bg:not(.je-login-ui) .title-group .item-checkbox label,
+html.je-custom-bg:not(.je-login-ui) .title-group .color-check,
+html.je-custom-bg:not(.je-login-ui) .title-group .custom-checkbox input:checked ~ .color-check {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .title-group .custom-checkbox input:checked ~ .checkmarks {
+  background-color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .title-group .ng-select,
+html.je-custom-bg:not(.je-login-ui) .title-group .ng-select-container {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .title-group .ng-value-container {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 25px !important;
+  color: #fff !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .title-group .item-checkbox .form-check-label {
+  display: inline-flex !important;
+  align-items: center;
+  width: fit-content;
+  margin: 0 0 0 12px !important;
+  padding: 5px 12px 5px 34px !important;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #fff !important;
+  line-height: 1.35 !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .title-group .ng-value,
+html.je-custom-bg:not(.je-login-ui) .title-group .ng-placeholder,
+html.je-custom-bg:not(.je-login-ui) .title-group .ng-input > input {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .title-group .ng-input > input::placeholder {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .title-group .spec-select .ng-select-container:after {
+  border-top-color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .title-group .ng-dropdown-panel {
+  background: rgba(22, 32, 40, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .title-group .ng-option {
+  background: transparent !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .title-group .ng-option:hover,
+html.je-custom-bg:not(.je-login-ui) .title-group .ng-option-selected {
+  background: rgba(24, 129, 148, 0.55) !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .title-group .full-name {
+  background: #fff !important;
+  border-radius: 12px !important;
+  color: #1c2430 !important;
+  box-shadow: 0 10px 24px rgba(20, 32, 48, 0.18) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .materials-section .libs-nav ul li {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-left: 3px solid transparent !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .materials-section .libs-nav ul .active {
+  background: rgba(24, 129, 148, 0.45) !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  border-left-color: #19c3e0 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .materials-section .libs-nav ul .active a {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .materials-section .libs-nav .new-count {
+  background: #188194 !important;
+  border-radius: 8px !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .section-libs .books-block,
+html.je-custom-bg:not(.je-login-ui) .section-video .video-block,
+html.je-custom-bg:not(.je-login-ui) .section-article .article-block,
+html.je-custom-bg:not(.je-login-ui) .section-tests .test-block-index,
+html.je-custom-bg:not(.je-login-ui) .section-work .work-block,
+html.je-custom-bg:not(.je-login-ui) .sections-lessons .lessons-block {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .section-libs .books-block .logo,
+html.je-custom-bg:not(.je-login-ui) .section-libs .books-block .logo span,
+html.je-custom-bg:not(.je-login-ui) .section-video .video-block .logo,
+html.je-custom-bg:not(.je-login-ui) .section-article .article-block .logo,
+html.je-custom-bg:not(.je-login-ui) .section-article .article-block .text-article,
+html.je-custom-bg:not(.je-login-ui) .section-work .work-block .item-header,
+html.je-custom-bg:not(.je-login-ui) .section-work .work-block .name-theme,
+html.je-custom-bg:not(.je-login-ui) .sections-lessons .lesson-title,
+html.je-custom-bg:not(.je-login-ui) .sections-lessons .lesson-theme,
+html.je-custom-bg:not(.je-login-ui) .sections-lessons .short-lesson-theme,
+html.je-custom-bg:not(.je-login-ui) .sections-lessons .lesson-info {
+  background: transparent !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .section-libs .books-block .date,
+html.je-custom-bg:not(.je-login-ui) .section-video .video-block .date,
+html.je-custom-bg:not(.je-login-ui) .section-article .article-block .date,
+html.je-custom-bg:not(.je-login-ui) .section-tests .test-block-index .header,
+html.je-custom-bg:not(.je-login-ui) .sections-lessons .lesson-date {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .section-article .article-block hr {
+  background-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .section-libs .books-block .img {
+  background-color: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .section-video .video-block .video,
+html.je-custom-bg:not(.je-login-ui) .sections-lessons .lessons-cover .has-image {
+  background: rgba(67, 88, 116, 0.45) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .section-video .video-block .video,
+html.je-custom-bg:not(.je-login-ui) .section-video .video-block .video img,
+html.je-custom-bg:not(.je-login-ui) .section-libs .books-block .img img {
+  border-radius: 16px 16px 0 0 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .content-library .page-link {
+  background: transparent !important;
+  border: none !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .content-library .page-item.disabled .page-link,
+html.je-custom-bg:not(.je-login-ui) .content-library .page-item:first-child .page-link,
+html.je-custom-bg:not(.je-login-ui) .content-library .page-item:last-child .page-link {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .content-library .page-item.active .page-link {
+  background: #188194 !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .materials-section .info-content,
+html.je-custom-bg:not(.je-login-ui) .section-tests .info-content,
+html.je-custom-bg:not(.je-login-ui) .section-article .all-description,
+html.je-custom-bg:not(.je-login-ui) .section-work .all-name-theme,
+html.je-custom-bg:not(.je-login-ui) .sections-lessons .full-lesson-info,
+html.je-custom-bg:not(.je-login-ui) .sections-lessons .full-lesson-theme {
+  background: #fff !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 24px rgba(20, 32, 48, 0.18) !important;
+  color: #1c2430 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .materials-section .info-content .header-info,
+html.je-custom-bg:not(.je-login-ui) .materials-section .info-content p,
+html.je-custom-bg:not(.je-login-ui) .materials-section .info-content p span,
+html.je-custom-bg:not(.je-login-ui) .section-tests .info-content .header-info,
+html.je-custom-bg:not(.je-login-ui) .section-tests .info-content p,
+html.je-custom-bg:not(.je-login-ui) .section-tests .info-content p span {
+  color: #1c2430 !important;
+  border-bottom-color: #e3e7eb !important;
+}
+
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .payment-section .payment-item,
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .payment-modal-section .payment-modal-container {
+  background: var(--je-card) !important;
+  border: 1px solid var(--je-line) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .payment-section,
+html.je-custom-bg:not(.je-login-ui) .payment-section .payment-item,
+html.je-custom-bg:not(.je-login-ui) .payment-section .payment-item .title,
+html.je-custom-bg:not(.je-login-ui) .payment-section .recommended-payment,
+html.je-custom-bg:not(.je-login-ui) .payment-section .payment-details,
+html.je-custom-bg:not(.je-login-ui) .payment-section .payment-details span,
+html.je-custom-bg:not(.je-login-ui) .payment-section .new-payments-info,
+html.je-custom-bg:not(.je-login-ui) .payment-amount,
+html.je-custom-bg:not(.je-login-ui) .summer-payment,
+html.je-custom-bg:not(.je-login-ui) .summer-payment p,
+html.je-custom-bg:not(.je-login-ui) .payment-modal-section,
+html.je-custom-bg:not(.je-login-ui) .payment-modal-section .payment-modal-header,
+html.je-custom-bg:not(.je-login-ui) .payment-modal-section .info-block,
+html.je-custom-bg:not(.je-login-ui) .payment-modal-section .data-block,
+html.je-custom-bg:not(.je-login-ui) .payment-modal-section .exit-block {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .payment-section .payment-item,
+html.je-custom-bg:not(.je-login-ui) .payment-modal-section .payment-modal-container,
+html.je-custom-bg:not(.je-login-ui) .payment-section .wrapper-directors-comp {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .payment-section .min-payment,
+html.je-custom-bg:not(.je-login-ui) .payment-section .payment-details .names {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .payment-section .payment-item .title.bordered,
+html.je-custom-bg:not(.je-login-ui) .payment-modal-section .payment-modal-header,
+html.je-custom-bg:not(.je-login-ui) .payment-modal-section .data-block span {
+  border-bottom-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .payment-section .payment-item-input,
+html.je-custom-bg:not(.je-login-ui) .payment-section .form-control,
+html.je-custom-bg:not(.je-login-ui) .payment-amount input,
+html.je-custom-bg:not(.je-login-ui) .summer-payment select {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .payment-section .payment-item-input::placeholder,
+html.je-custom-bg:not(.je-login-ui) .payment-amount input::placeholder {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .payment-section .button-check input,
+html.je-custom-bg:not(.je-login-ui) .payment-section .button-check a,
+html.je-custom-bg:not(.je-login-ui) .payment-section .wrapper-directors-comp button,
+html.je-custom-bg:not(.je-login-ui) .summer-payment button {
+  border-radius: 12px !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .payment-section .name-payment,
+html.je-custom-bg:not(.je-login-ui) .payment-section .summa-payment,
+html.je-custom-bg:not(.je-login-ui) .payment-section .date-payment {
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .payment-section .table-header,
+html.je-custom-bg:not(.je-login-ui) .payment-section .table-header .name-payment,
+html.je-custom-bg:not(.je-login-ui) .payment-section .table-header .summa-payment,
+html.je-custom-bg:not(.je-login-ui) .payment-section .table-header .date-payment {
+  background: #188194 !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .payment-section .expired-item,
+html.je-custom-bg:not(.je-login-ui) .payment-section .expired-item .name-payment,
+html.je-custom-bg:not(.je-login-ui) .payment-section .expired-item .summa-payment,
+html.je-custom-bg:not(.je-login-ui) .payment-section .expired-item .date-payment {
+  background: #faa !important;
+  color: #29313f !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .payment-section .notice-row__message-block {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .payment-section .flaw,
+html.je-custom-bg:not(.je-login-ui) .payment-section .notice-row__message {
+  color: #ff8fa3 !important;
+}
+
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .profile-section .item {
+  background: var(--je-card) !important;
+  border: 1px solid var(--je-line) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section,
+html.je-custom-bg:not(.je-login-ui) .profile-section .item,
+html.je-custom-bg:not(.je-login-ui) .profile-section .fill-in,
+html.je-custom-bg:not(.je-login-ui) .profile-section .required-fields,
+html.je-custom-bg:not(.je-login-ui) .profile-section .about-rewards p,
+html.je-custom-bg:not(.je-login-ui) .profile-section .password-requirements,
+html.je-custom-bg:not(.je-login-ui) .profile-section .achieve-text,
+html.je-custom-bg:not(.je-login-ui) .profile-section .achieve-reward {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section .item {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section .azure-label,
+html.je-custom-bg:not(.je-login-ui) .profile-section .form-control:disabled {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section .form-control,
+html.je-custom-bg:not(.je-login-ui) .profile-section textarea {
+  background-color: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section .form-control::placeholder,
+html.je-custom-bg:not(.je-login-ui) .profile-section textarea::placeholder {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section .form-control:disabled {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section .btn-default {
+  border-radius: 12px !important;
+  background-color: #188194 !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section .profile-img {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section .load-photo-wrap {
+  border-color: rgba(255, 255, 255, 0.7) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section .load-photo-wrap span,
+html.je-custom-bg:not(.je-login-ui) .profile-section .photo-requirments {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section .photo-requirments-info {
+  background-color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section .progress-bar {
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section .progress-bar > div:not(.filler) {
+  background: rgba(255, 255, 255, 0.55) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section .about-rewards p {
+  border-bottom-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section .photo-requirments-info-content,
+html.je-custom-bg:not(.je-login-ui) .profile-section .form-block .info-content {
+  background-color: #fff !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 24px rgba(20, 32, 48, 0.18) !important;
+  color: #1c2430 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section .photo-requirments-info-content li,
+html.je-custom-bg:not(.je-login-ui) .profile-section .photo-requirments-info-content span,
+html.je-custom-bg:not(.je-login-ui) .profile-section .form-block .info-content li,
+html.je-custom-bg:not(.je-login-ui) .profile-section .form-block .info-content span {
+  color: #1c2430 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section .alert-danger-phone,
+html.je-custom-bg:not(.je-login-ui) .profile-section .decline-comment p,
+html.je-custom-bg:not(.je-login-ui) .profile-section .password-requirements span,
+html.je-custom-bg:not(.je-login-ui) .profile-section .required-fields span {
+  background-color: transparent !important;
+  color: #ff8fa3 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section .show-refs {
+  background-color: #188194 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section .azure-info {
+  background: rgba(24, 129, 148, 0.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 16px !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section .azure-info-item span,
+html.je-custom-bg:not(.je-login-ui) .profile-section .azure-info-item p,
+html.je-custom-bg:not(.je-login-ui) .profile-section .azure-info-item a,
+html.je-custom-bg:not(.je-login-ui) .profile-section .all-count,
+html.je-custom-bg:not(.je-login-ui) .profile-section .expired,
+html.je-custom-bg:not(.je-login-ui) .profile-section a {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section .azure-info-item p,
+html.je-custom-bg:not(.je-login-ui) .profile-section .azure-info-item a {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 12px !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section .form-block .info-content a,
+html.je-custom-bg:not(.je-login-ui) .profile-section .photo-requirments-info-content a {
+  color: #188194 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section .form-control.ng-touched.ng-invalid,
+html.je-custom-bg:not(.je-login-ui) .container-form .form-control.ng-dirty.ng-invalid {
+  border-color: #ff8fa3 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .profile-section .password-img {
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
+}
+
+html.je-custom-bg:not(.je-login-ui) .only-profile {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid #fa5873 !important;
+  border-radius: 16px !important;
+  color: #ff8fa3 !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-referals .modal-content,
+html.je-custom-bg:not(.je-login-ui) .container-form {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
+  color: #fff !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+html.je-custom-bg:not(.je-login-ui) .container-form .form-control,
+html.je-custom-bg:not(.je-login-ui) .container-form textarea {
+  background-color: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .container-form .form-control::placeholder,
+html.je-custom-bg:not(.je-login-ui) .container-form textarea::placeholder {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .container-form button {
+  border-radius: 12px !important;
+  background-color: #188194 !important;
+  border: none !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-referals .referals-table,
+html.je-custom-bg:not(.je-login-ui) .modal-referals .table-row {
+  border-top-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-referals .exit-portfolio-modal span,
+html.je-custom-bg:not(.je-login-ui) .profile-section .exit-portfolio-modal span {
+  color: #fff !important;
 }

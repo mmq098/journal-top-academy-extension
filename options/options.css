@@ -35,6 +35,7 @@ body {
 .muted { color: #5c656b; font-size: 13px; margin: 4px 0 0; display: block; }
 
 input[type="checkbox"] { width: 16px; height: 16px; accent-color: #188194; }
+input[type="range"] { width: 100%; accent-color: #188194; }
 
 .bg-row { display: flex; gap: 14px; align-items: center; margin-top: 10px; }
 .preview {

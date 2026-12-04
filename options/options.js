@@ -74,6 +74,9 @@ async function load() {
   $("autoRateLessons").checked = s.autoRateLessons !== false;
   customBackground = s.customBackground || "";
   showPreview(customBackground);
+  const blur = Number.isFinite(Number(s.blur)) ? Number(s.blur) : 14;
+  $("blur").value = String(blur);
+  $("blurValue").textContent = String(blur);
   renderChecks(s.hiddenNav);
   $("version").textContent = "v" + chrome.runtime.getManifest().version;
 }
@@ -91,6 +94,7 @@ function collect() {
     hideHomeworkHelp: $("hideHomeworkHelp").checked,
     autoRateLessons: $("autoRateLessons").checked,
     customBackground,
+    blur: Number($("blur").value),
     hiddenNav,
   };
 }
@@ -115,6 +119,10 @@ $("bgFile").addEventListener("change", async (e) => {
   } catch (err) {
     note("Не удалось прочитать файл");
   }
+});
+
+$("blur").addEventListener("input", () => {
+  $("blurValue").textContent = $("blur").value;
 });
 
 $("bgClear").addEventListener("click", () => {

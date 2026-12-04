@@ -27,6 +27,80 @@ html.je-theme:not(.je-login-ui) .sidebar a.active {
   box-shadow: inset 3px 0 0 var(--je-accent);
 }
 
+html.je-custom-bg:not(.je-login-ui) .sidebar {
+  background-image: none !important;
+  background-color: transparent !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .sidebar-content {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.32) !important;
+  box-shadow: 10px 0 40px rgba(0, 0, 0, 0.18) !important;
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
+}
+
+html.je-custom-bg:not(.je-login-ui) .sidebar.active ul.sidebar-nav li a,
+html.je-custom-bg:not(.je-login-ui) .sidebar.active ul.sidebar-nav li a .side-text,
+html.je-custom-bg:not(.je-login-ui) .sidebar.active .shop-nav-link a {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .sidebar ul.sidebar-nav li a:before,
+html.je-custom-bg:not(.je-login-ui) .sidebar .shop-nav-link .shop-image {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .sidebar ul.sidebar-nav li:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .sidebar.active ul.sidebar-nav li:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px !important;
+  text-decoration: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .sidebar ul.sidebar-nav li:hover a:before,
+html.je-custom-bg:not(.je-login-ui) .sidebar ul.sidebar-nav li:hover:before,
+html.je-custom-bg:not(.je-login-ui) .sidebar a.active:before,
+html.je-custom-bg:not(.je-login-ui) .sidebar li.active a:before {
+  background-color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .sidebar a.active,
+html.je-custom-bg:not(.je-login-ui) .sidebar li.active,
+html.je-custom-bg:not(.je-login-ui) .sidebar li.active a,
+html.je-custom-bg:not(.je-login-ui) .sidebar .active .side-text {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .sidebar ul.sidebar-nav li a .close-hover {
+  background: rgba(22, 32, 40, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
+}
+
+html.je-custom-bg:not(.je-login-ui) .sidebar .arrow-navigation img {
+  filter: brightness(0) invert(1);
+}
+
+html.je-custom-bg:not(.je-login-ui) .sidebar.active .sidebar-content::-webkit-scrollbar {
+  background-color: transparent !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .sidebar.active .sidebar-content::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.35) !important;
+  box-shadow: none !important;
+}
+
 html.je-theme:not(.je-login-ui) .top-panel {
   box-shadow: none !important;
   border-bottom: 1px solid var(--je-line);
@@ -38,8 +112,8 @@ html.je-custom-bg:not(.je-login-ui) .navbar.top-panel {
   background: rgba(255, 255, 255, 0.28) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.45) !important;
   box-shadow: none !important;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .wrap-counts {
@@ -73,8 +147,8 @@ html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .inner {
   border: 1px solid rgba(255, 255, 255, 0.28) !important;
   border-radius: 24px !important;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
   color: #fff !important;
 }
 
@@ -83,9 +157,27 @@ html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .inner .title,
 html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .inner .progress-info-title,
 html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .inner .expired,
 html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .inner .more-info,
-html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .inner .more-info a {
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .inner .more-info a,
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .rating-position,
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .info-circle,
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .info-circle p {
   color: #fff !important;
   border-bottom-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .pay-image,
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .card-item {
+  background-color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .info-circle img {
+  filter: brightness(0) invert(1);
+}
+
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .progress-info-count .middle-count,
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .part-homeworks .count-block .expired,
+html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .part-homeworks .all-count {
+  color: #fff !important;
 }
 
 html.je-custom-bg:not(.je-login-ui) .homepage-wrapper .inner .homeworks-content,
@@ -108,8 +200,8 @@ html.je-custom-bg:not(.je-login-ui) .homeworks-section hw-item .active-counter {
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.18) !important;
   color: #fff !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .homeworks-section hw-item .active-counter span {
@@ -128,8 +220,8 @@ html.je-custom-bg:not(.je-login-ui) .homeworks-section .homeworks-navigation .fl
   color: #fff !important;
   border-bottom: none !important;
   line-height: 1.35 !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .homeworks-section .homeworks-navigation .all-task {
@@ -167,8 +259,8 @@ html.je-custom-bg:not(.je-login-ui) .homeworks-section .select-block .ng-value-c
   border: 1px solid rgba(255, 255, 255, 0.35) !important;
   border-radius: 25px !important;
   color: #fff !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .homeworks-section .select-block .ng-value,
@@ -192,8 +284,8 @@ html.je-custom-bg:not(.je-login-ui) .homeworks-section .select-block .ng-dropdow
   color: #fff !important;
   box-shadow: none !important;
   overflow: hidden !important;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .homeworks-section .select-block .ng-option {
@@ -222,8 +314,8 @@ html.je-custom-bg:not(.je-login-ui) .homeworks-section .item {
   border: 1px solid rgba(255, 255, 255, 0.28) !important;
   border-radius: 16px !important;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .homeworks-section .item .item-header,
@@ -235,6 +327,10 @@ html.je-custom-bg:not(.je-login-ui) .homeworks-section .item .item-image {
 html.je-custom-bg:not(.je-login-ui) .homeworks-section .item .on-hover {
   z-index: 2;
   animation: je-hover-in 0.2s ease;
+}
+
+html.je-custom-bg:not(.je-login-ui) .homeworks-section .item .info-comment {
+  z-index: 40 !important;
 }
 
 @keyframes je-hover-in {
@@ -385,8 +481,8 @@ html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) {
   border-radius: 24px !important;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
   color: #fff !important;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .modal-body,
@@ -448,6 +544,183 @@ html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .confirm-e
   color: #fff !important;
 }
 
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .confirm-evaluation .btn-default:disabled,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .confirm-evaluation .btn-default[disabled] {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .close-btn {
+  background: transparent !important;
+  border: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .close-btn svg line {
+  stroke: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .eval-counter .first-part:before,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.eval-counter) .eval-counter .third-part:after {
+  background: rgba(255, 255, 255, 0.45) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap),
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-answer-wrap) {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
+  color: #fff !important;
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .modal-body,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-answer-wrap) .modal-body,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .text-homework-wrap,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-answer-wrap) .text-homework-answer-wrap,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .text-homework-title,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-answer-wrap) .text-homework-title,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .text-homework-content,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .text-homework-time-spent,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .evaluation-feedback-wrap,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) h6,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .file-drop-description,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .uploaded-file-name,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-answer-wrap) .container,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-answer-wrap) p {
+  background: transparent !important;
+  color: #fff !important;
+  opacity: 1 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .center,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-answer-wrap) .center {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px dashed rgba(255, 255, 255, 0.4) !important;
+  border-radius: 16px !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .center img {
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .file-drop-download,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-answer-wrap) .stud-file-answer {
+  color: #7ad4e4 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .file-drop-download:hover,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-answer-wrap) .stud-file-answer:hover {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .text-homework-field-wrap,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .text-review-field-wrap,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-answer-wrap) .container {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 12px !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .text-homework-field,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .text-homework-field-wrap textarea {
+  background: transparent !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .text-homework-field:empty:before {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .text-homework-time-spent-wrap {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .text-homework-time-spent input,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .text-homework-time-spent input:focus {
+  background: transparent !important;
+  color: #fff !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .text-homework-time-spent-wrap:before {
+  filter: brightness(0) invert(1);
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .rating-star svg polygon.empty {
+  fill: rgba(255, 255, 255, 0.28) !important;
+  stroke: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .rating-star svg polygon.filled {
+  fill: #f5d47d !important;
+  stroke: #f5d47d !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .evaluation-tags-item,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .want-review-toggle {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: 10px !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .evaluation-tags-item.active,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .want-review-toggle.active {
+  background: rgba(24, 129, 148, 0.55) !important;
+  border-color: rgba(255, 255, 255, 0.7) !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .buttons-wrap .btn-accept {
+  background: #188194 !important;
+  border: none !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .buttons-wrap .btn-accept:hover {
+  background: #19c3e0 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .buttons-wrap .btn-decline {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .uploaded-file-delete,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .text-homework-err,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.text-homework-wrap) .text-homework-length.error {
+  color: #ff8fa3 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) #toast-container > .toast,
+html.je-custom-bg:not(.je-login-ui) .toast-container .toast {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
+  color: #fff !important;
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
+  opacity: 1 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .toast-container .toast .message,
+html.je-custom-bg:not(.je-login-ui) #toast-container .toast .toast-message,
+html.je-custom-bg:not(.je-login-ui) #toast-container .toast .toast-title {
+  color: #fff !important;
+}
+
 html.je-custom-bg:not(.je-login-ui) .title-block:has(.title-schedule) {
   align-items: center;
 }
@@ -471,8 +744,8 @@ html.je-custom-bg:not(.je-login-ui) .title-block .title-schedule {
   color: #fff !important;
   border-bottom: none !important;
   line-height: 1.35 !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .schedule-section .content-schedule,
@@ -482,8 +755,8 @@ html.je-custom-bg:not(.je-login-ui) .schedule-section .content-events {
   border-radius: 24px !important;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
   color: #fff !important;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .schedule-section .mount,
@@ -498,8 +771,11 @@ html.je-custom-bg:not(.je-login-ui) .schedule-section .mount-cont img {
 }
 
 html.je-custom-bg:not(.je-login-ui) .schedule-section .week .day {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid #19c3e0 !important;
   border-radius: 10px !important;
-  background: rgba(24, 129, 148, 0.82) !important;
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .schedule-section .day-holder {
@@ -511,12 +787,23 @@ html.je-custom-bg:not(.je-login-ui) .schedule-section .day-holder .day {
   border: 1px solid rgba(255, 255, 255, 0.28) !important;
   border-radius: 12px !important;
   color: #fff !important;
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .schedule-section .day-holder .has-day {
-  background: rgba(24, 129, 148, 0.5) !important;
-  border-color: rgba(255, 255, 255, 0.45) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
   color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .schedule-section .day-holder .day:has(.active-day) {
+  border: 2px solid #19c3e0 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .schedule-section .day-holder .day:has(.active-day):nth-child(7n+6),
+html.je-custom-bg:not(.je-login-ui) .schedule-section .day-holder .day:has(.active-day):nth-child(7n) {
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
 }
 
 html.je-custom-bg:not(.je-login-ui) .schedule-section .day-holder .not-days {
@@ -532,7 +819,7 @@ html.je-custom-bg:not(.je-login-ui) .schedule-section .day-holder .is-today {
 }
 
 html.je-custom-bg:not(.je-login-ui) .schedule-section .day-holder .day .active-day {
-  background: rgba(25, 195, 224, 0.78) !important;
+  background: transparent !important;
   border-radius: 12px !important;
   color: #fff !important;
   box-shadow: none !important;
@@ -614,8 +901,8 @@ html.je-custom-bg:not(.je-login-ui) .on-hover-evnts {
   border-radius: 16px !important;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
   color: #fff !important;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .modal .on-hover .modal-title,
@@ -651,8 +938,8 @@ html.je-custom-bg:not(.je-login-ui) bs-datepicker-container .bs-datepicker {
   border-radius: 16px !important;
   color: #fff !important;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) bs-datepicker-container .bs-datepicker-body,
@@ -677,8 +964,8 @@ html.je-custom-bg:not(.je-login-ui) .progress-section .content-progress {
   border-radius: 24px !important;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
   color: #fff !important;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .progress-section .header,
@@ -860,8 +1147,8 @@ html.je-custom-bg:not(.je-login-ui) .progress-section .ui-select-choices {
   border-radius: 12px !important;
   color: #fff !important;
   overflow: hidden !important;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .progress-section .ng-option,
@@ -935,8 +1222,8 @@ html.je-custom-bg:not(.je-login-ui) .footer-warning {
   border-radius: 16px !important;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
   color: #fff !important;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .vpn-warning a,
@@ -967,8 +1254,8 @@ html.je-custom-bg:not(.je-login-ui) .title-group .ng-value-container {
   border: 1px solid rgba(255, 255, 255, 0.35) !important;
   border-radius: 25px !important;
   color: #fff !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .title-group .item-checkbox .form-check-label {
@@ -981,8 +1268,8 @@ html.je-custom-bg:not(.je-login-ui) .title-group .item-checkbox .form-check-labe
   background: rgba(255, 255, 255, 0.18) !important;
   color: #fff !important;
   line-height: 1.35 !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .title-group .ng-value,
@@ -1006,8 +1293,8 @@ html.je-custom-bg:not(.je-login-ui) .title-group .ng-dropdown-panel {
   color: #fff !important;
   box-shadow: none !important;
   overflow: hidden !important;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .title-group .ng-option {
@@ -1034,8 +1321,8 @@ html.je-custom-bg:not(.je-login-ui) .materials-section .libs-nav ul li {
   border-left: 3px solid transparent !important;
   border-radius: 12px !important;
   box-shadow: none !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .materials-section .libs-nav ul .active {
@@ -1065,8 +1352,8 @@ html.je-custom-bg:not(.je-login-ui) .sections-lessons .lessons-block {
   border-radius: 16px !important;
   box-shadow: none !important;
   color: #fff !important;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .section-libs .books-block .logo,
@@ -1185,8 +1472,8 @@ html.je-custom-bg:not(.je-login-ui) .payment-section .wrapper-directors-comp {
   border: 1px solid rgba(255, 255, 255, 0.28) !important;
   border-radius: 16px !important;
   box-shadow: none !important;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .payment-section .min-payment,
@@ -1209,8 +1496,8 @@ html.je-custom-bg:not(.je-login-ui) .summer-payment select {
   border-radius: 12px !important;
   color: #fff !important;
   box-shadow: none !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .payment-section .payment-item-input::placeholder,
@@ -1253,8 +1540,8 @@ html.je-custom-bg:not(.je-login-ui) .payment-section .notice-row__message-block 
   border: 1px solid rgba(255, 255, 255, 0.28) !important;
   border-radius: 12px !important;
   box-shadow: none !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .payment-section .flaw,
@@ -1285,8 +1572,8 @@ html.je-custom-bg:not(.je-login-ui) .profile-section .item {
   border: 1px solid rgba(255, 255, 255, 0.28) !important;
   border-radius: 16px !important;
   box-shadow: none !important;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .profile-section .azure-label,
@@ -1301,8 +1588,8 @@ html.je-custom-bg:not(.je-login-ui) .profile-section textarea {
   border-radius: 12px !important;
   color: #fff !important;
   box-shadow: none !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .profile-section .form-control::placeholder,
@@ -1382,8 +1669,8 @@ html.je-custom-bg:not(.je-login-ui) .profile-section .azure-info {
   background: rgba(24, 129, 148, 0.55) !important;
   border: 1px solid rgba(255, 255, 255, 0.28) !important;
   border-radius: 16px !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .profile-section .azure-info-item span,
@@ -1400,8 +1687,8 @@ html.je-custom-bg:not(.je-login-ui) .profile-section .azure-info-item a {
   background: rgba(255, 255, 255, 0.18) !important;
   border: 1px solid rgba(255, 255, 255, 0.35) !important;
   border-radius: 12px !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .profile-section .form-block .info-content a,
@@ -1424,8 +1711,8 @@ html.je-custom-bg:not(.je-login-ui) .only-profile {
   border: 1px solid #fa5873 !important;
   border-radius: 16px !important;
   color: #ff8fa3 !important;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .modal-referals .modal-content,
@@ -1435,8 +1722,8 @@ html.je-custom-bg:not(.je-login-ui) .container-form {
   border-radius: 16px !important;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
   color: #fff !important;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
 html.je-custom-bg:not(.je-login-ui) .container-form .form-control,

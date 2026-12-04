@@ -297,6 +297,9 @@
     ensureAutoRate();
     const bg = on && settings.customBackground ? settings.customBackground : "";
     html.classList.toggle("je-custom-bg", !!bg);
+    const blur = Number(settings.blur);
+    const px = Number.isFinite(blur) ? Math.min(40, Math.max(0, blur)) : 14;
+    html.style.setProperty("--je-blur", px + "px");
     html.style.removeProperty("--je-user-bg");
     paintBackground(bg);
     keepOneCountTip();

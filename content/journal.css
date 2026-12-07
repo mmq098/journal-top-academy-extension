@@ -8,6 +8,17 @@ html.je-theme:not(.je-login-ui) {
   --je-nav: #213347;
 }
 
+html.je-theme.je-dark:not(.je-login-ui) {
+  --je-paper: #141a20;
+}
+
+html.je-theme:not(.je-login-ui):not(.je-custom-bg),
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) body,
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .content {
+  background-color: var(--je-paper) !important;
+  background-image: none !important;
+}
+
 html.je-theme:not(.je-login-ui):not(.je-custom-bg) .wrap,
 html.je-theme:not(.je-login-ui):not(.je-custom-bg) .wrapper {
   background: var(--je-paper) !important;
@@ -24,20 +35,188 @@ html.je-theme:not(.je-login-ui) .sidebar-content {
 
 html.je-theme:not(.je-login-ui) .sidebar a.active {
   color: var(--je-accent) !important;
-  box-shadow: inset 3px 0 0 var(--je-accent);
+  box-shadow: none !important;
+}
+
+html.je-theme:not(.je-login-ui) .sidebar .active,
+html.je-theme:not(.je-login-ui) .sidebar .active .side-text {
+  border-bottom: none !important;
+  text-decoration: none !important;
 }
 
 html.je-custom-bg:not(.je-login-ui) .sidebar {
+  isolation: isolate;
+  z-index: 1049 !important;
   background-image: none !important;
   background-color: transparent !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.32) !important;
+  box-shadow: 10px 0 40px rgba(0, 0, 0, 0.18) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transform: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .je-sidebar-frost {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+html.je-custom-bg:not(.je-login-ui) .je-sidebar-frost-media {
+  position: absolute;
+  left: calc(var(--je-blur, 14px) * -3);
+  top: calc(var(--je-blur, 14px) * -3);
+  filter: blur(var(--je-blur, 14px));
+  pointer-events: none;
+}
+
+html.je-custom-bg:not(.je-login-ui) canvas.je-sidebar-frost-media {
+  width: auto;
+  height: auto;
+}
+
+html.je-custom-bg:not(.je-login-ui) div.je-sidebar-frost-media {
+  width: calc(100vw + var(--je-blur, 14px) * 6);
+  height: calc(100vh + var(--je-blur, 14px) * 6);
+}
+
+html.je-custom-bg:not(.je-login-ui) .je-frost-main,
+html.je-custom-bg:not(.je-login-ui) .je-frost-left span,
+html.je-custom-bg:not(.je-login-ui) .je-frost-top span,
+html.je-custom-bg:not(.je-login-ui) .je-frost-bottom span,
+html.je-custom-bg:not(.je-login-ui) .je-frost-tl span,
+html.je-custom-bg:not(.je-login-ui) .je-frost-bl span {
+  background-repeat: no-repeat;
+}
+
+html.je-custom-bg:not(.je-login-ui) .je-frost-main {
+  position: absolute;
+  left: calc(var(--je-blur, 14px) * 3);
+  top: calc(var(--je-blur, 14px) * 3);
+  width: 100vw;
+  height: 100vh;
+  background-size: 100% 100%;
+  background-position: 0 0;
+}
+
+html.je-custom-bg:not(.je-login-ui) .je-frost-left,
+html.je-custom-bg:not(.je-login-ui) .je-frost-top,
+html.je-custom-bg:not(.je-login-ui) .je-frost-bottom,
+html.je-custom-bg:not(.je-login-ui) .je-frost-tl,
+html.je-custom-bg:not(.je-login-ui) .je-frost-bl {
+  position: absolute;
+  overflow: hidden;
+}
+
+html.je-custom-bg:not(.je-login-ui) .je-frost-left {
+  left: 0;
+  top: calc(var(--je-blur, 14px) * 3);
+  width: calc(var(--je-blur, 14px) * 3);
+  height: 100vh;
+}
+
+html.je-custom-bg:not(.je-login-ui) .je-frost-left span {
+  display: block;
+  width: 1px;
+  height: 100%;
+  background-size: 100vw 100%;
+  background-position: left center;
+  transform: scaleX(var(--je-blur-pad, 42));
+  transform-origin: left center;
+}
+
+html.je-custom-bg:not(.je-login-ui) .je-frost-top,
+html.je-custom-bg:not(.je-login-ui) .je-frost-bottom {
+  left: calc(var(--je-blur, 14px) * 3);
+  width: 100vw;
+  height: calc(var(--je-blur, 14px) * 3);
+}
+
+html.je-custom-bg:not(.je-login-ui) .je-frost-top {
+  top: 0;
+}
+
+html.je-custom-bg:not(.je-login-ui) .je-frost-bottom {
+  bottom: 0;
+}
+
+html.je-custom-bg:not(.je-login-ui) .je-frost-top span,
+html.je-custom-bg:not(.je-login-ui) .je-frost-bottom span {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background-size: 100% 100vh;
+}
+
+html.je-custom-bg:not(.je-login-ui) .je-frost-top span {
+  background-position: center top;
+  transform: scaleY(var(--je-blur-pad, 42));
+  transform-origin: top center;
+}
+
+html.je-custom-bg:not(.je-login-ui) .je-frost-bottom span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background-position: center bottom;
+  transform: scaleY(var(--je-blur-pad, 42));
+  transform-origin: bottom center;
+}
+
+html.je-custom-bg:not(.je-login-ui) .je-frost-tl,
+html.je-custom-bg:not(.je-login-ui) .je-frost-bl {
+  left: 0;
+  width: calc(var(--je-blur, 14px) * 3);
+  height: calc(var(--je-blur, 14px) * 3);
+}
+
+html.je-custom-bg:not(.je-login-ui) .je-frost-tl {
+  top: 0;
+}
+
+html.je-custom-bg:not(.je-login-ui) .je-frost-bl {
+  bottom: 0;
+}
+
+html.je-custom-bg:not(.je-login-ui) .je-frost-tl span,
+html.je-custom-bg:not(.je-login-ui) .je-frost-bl span {
+  display: block;
+  width: 1px;
+  height: 1px;
+  background-size: 100vw 100vh;
+  transform: scale(var(--je-blur-pad, 42));
+}
+
+html.je-custom-bg:not(.je-login-ui) .je-frost-tl span {
+  background-position: left top;
+  transform-origin: left top;
+}
+
+html.je-custom-bg:not(.je-login-ui) .je-frost-bl span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background-position: left bottom;
+  transform-origin: left bottom;
+}
+
+html.je-custom-bg:not(.je-login-ui) .je-sidebar-frost::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.16);
 }
 
 html.je-custom-bg:not(.je-login-ui) .sidebar-content {
-  background: rgba(255, 255, 255, 0.16) !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.32) !important;
-  box-shadow: 10px 0 40px rgba(0, 0, 0, 0.18) !important;
-  backdrop-filter: blur(var(--je-blur, 14px));
-  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  border-right: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 html.je-custom-bg:not(.je-login-ui) .sidebar.active ul.sidebar-nav li a,
@@ -90,6 +269,126 @@ html.je-custom-bg:not(.je-login-ui) .sidebar ul.sidebar-nav li a .close-hover {
 
 html.je-custom-bg:not(.je-login-ui) .sidebar .arrow-navigation img {
   filter: brightness(0) invert(1);
+}
+
+html.je-theme:not(.je-login-ui) .sidebar:not(.active) .sidebar-content {
+  overflow-y: auto !important;
+  scrollbar-width: none !important;
+}
+
+html.je-theme:not(.je-login-ui) .sidebar:not(.active) .sidebar-content::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+html.je-theme:not(.je-login-ui) .sidebar ul.sidebar-nav,
+html.je-theme:not(.je-login-ui) .sidebar.active ul.sidebar-nav {
+  margin: 20px 0 !important;
+  padding: 0 !important;
+}
+
+html.je-theme:not(.je-login-ui) .sidebar ul.sidebar-nav li,
+html.je-theme:not(.je-login-ui) .sidebar.active ul.sidebar-nav li {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html.je-theme:not(.je-login-ui) .sidebar .sidebar-header,
+html.je-theme:not(.je-login-ui) .sidebar.active .sidebar-header {
+  height: 80px !important;
+  min-height: 80px !important;
+  max-height: 80px !important;
+  padding: 20px 10px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+html.je-theme:not(.je-login-ui) .sidebar.active .sidebar-header a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+  padding: 0 !important;
+}
+
+html.je-theme:not(.je-login-ui) .sidebar.active .sidebar-header .mystat-img {
+  display: block !important;
+  max-height: 36px !important;
+  width: auto !important;
+  margin: 0 auto !important;
+}
+
+html.je-theme:not(.je-login-ui) .sidebar ul.sidebar-nav li a,
+html.je-theme:not(.je-login-ui) .sidebar.active ul.sidebar-nav li a {
+  display: flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  width: 100% !important;
+  height: 40px !important;
+  padding: 0 !important;
+}
+
+html.je-theme:not(.je-login-ui) .sidebar.active ul.sidebar-nav li a {
+  padding: 0 16px 0 60px !important;
+}
+
+html.je-theme:not(.je-login-ui) .sidebar ul.sidebar-nav li a:before,
+html.je-theme:not(.je-login-ui) .sidebar.active ul.sidebar-nav li a:before {
+  position: absolute !important;
+  left: 20px !important;
+  top: 10px !important;
+  margin: 0 !important;
+  -webkit-transform: none !important;
+  transform: none !important;
+}
+
+html.je-theme:not(.je-login-ui) .sidebar ul.sidebar-nav li a .badge-counter,
+html.je-theme:not(.je-login-ui) .sidebar.active ul.sidebar-nav li a .badge-counter {
+  position: absolute !important;
+  right: auto !important;
+  left: 36px !important;
+  top: 50% !important;
+  margin: 0 !important;
+  -webkit-transform: translateY(-50%) !important;
+  transform: translateY(-50%) !important;
+}
+
+html.je-theme:not(.je-login-ui) .sidebar .shop-nav-link,
+html.je-theme:not(.je-login-ui) .sidebar.active .shop-nav-link {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  text-align: left !important;
+  box-sizing: border-box !important;
+}
+
+html.je-theme:not(.je-login-ui) .sidebar .shop-nav-link a,
+html.je-theme:not(.je-login-ui) .sidebar.active .shop-nav-link a {
+  display: flex !important;
+  align-items: center !important;
+  position: relative !important;
+  width: 100% !important;
+  height: 32px !important;
+  margin: 0 !important;
+  padding: 0 0 0 58px !important;
+  overflow: hidden !important;
+  text-align: left !important;
+  box-sizing: border-box !important;
+}
+
+html.je-theme:not(.je-login-ui) .sidebar .shop-nav-link .shop-image,
+html.je-theme:not(.je-login-ui) .sidebar.active .shop-nav-link .shop-image {
+  position: absolute !important;
+  left: 14px !important;
+  top: 0 !important;
+  width: 32px !important;
+  height: 32px !important;
+  max-width: 32px !important;
+  max-height: 32px !important;
+  margin: 0 !important;
 }
 
 html.je-custom-bg:not(.je-login-ui) .sidebar.active .sidebar-content::-webkit-scrollbar {
@@ -222,6 +521,12 @@ html.je-custom-bg:not(.je-login-ui) .homeworks-section .homeworks-navigation .fl
   line-height: 1.35 !important;
   backdrop-filter: blur(var(--je-blur, 14px));
   -webkit-backdrop-filter: blur(var(--je-blur, 14px));
+}
+
+html.je-custom-bg:not(.je-login-ui) p.title.text-uppercase.font-weight-bold,
+html.je-custom-bg:not(.je-login-ui) .title-portfolio {
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 12px !important;
 }
 
 html.je-custom-bg:not(.je-login-ui) .homeworks-section .homeworks-navigation .all-task {
@@ -932,29 +1237,51 @@ html.je-custom-bg:not(.je-login-ui) .on-hover-evnts .lessons .time-place::before
   filter: brightness(0) invert(1);
 }
 
-html.je-custom-bg:not(.je-login-ui) bs-datepicker-container .bs-datepicker {
-  background: rgba(22, 32, 40, 0.72) !important;
+html.je-custom-bg:not(.je-login-ui) :is(bs-datepicker-container, bs-daterangepicker-container) .bs-datepicker,
+html.je-custom-bg:not(.je-login-ui) :is(bs-datepicker-container, bs-daterangepicker-container) .bs-datepicker-container,
+html.je-custom-bg:not(.je-login-ui) :is(bs-datepicker-container, bs-daterangepicker-container) .bs-datepicker-body,
+html.je-custom-bg:not(.je-login-ui) :is(bs-datepicker-container, bs-daterangepicker-container) .bs-datepicker-body table,
+html.je-custom-bg:not(.je-login-ui) :is(bs-datepicker-container, bs-daterangepicker-container) .bs-datepicker-body table td,
+html.je-custom-bg:not(.je-login-ui) :is(bs-datepicker-container, bs-daterangepicker-container) .bs-datepicker-body table th {
+  background: rgba(22, 32, 40, 0.96) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) :is(bs-datepicker-container, bs-daterangepicker-container) .bs-datepicker {
   border: 1px solid rgba(255, 255, 255, 0.28) !important;
   border-radius: 16px !important;
-  color: #fff !important;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
   backdrop-filter: blur(var(--je-blur, 14px));
   -webkit-backdrop-filter: blur(var(--je-blur, 14px));
+  overflow: hidden !important;
 }
 
-html.je-custom-bg:not(.je-login-ui) bs-datepicker-container .bs-datepicker-body,
-html.je-custom-bg:not(.je-login-ui) bs-datepicker-container .bs-datepicker-body table td span {
+html.je-custom-bg:not(.je-login-ui) :is(bs-datepicker-container, bs-daterangepicker-container) .bs-datepicker-body table td span,
+html.je-custom-bg:not(.je-login-ui) :is(bs-datepicker-container, bs-daterangepicker-container) .bs-datepicker-head button,
+html.je-custom-bg:not(.je-login-ui) :is(bs-datepicker-container, bs-daterangepicker-container) .bs-datepicker-head button.current {
   color: #fff !important;
-  background: transparent;
+  background: transparent !important;
 }
 
-html.je-custom-bg:not(.je-login-ui) bs-datepicker-container .bs-datepicker-body table td.is-other-month span {
+html.je-custom-bg:not(.je-login-ui) :is(bs-datepicker-container, bs-daterangepicker-container) .bs-datepicker-body table td.is-other-month span,
+html.je-custom-bg:not(.je-login-ui) :is(bs-datepicker-container, bs-daterangepicker-container) .bs-datepicker-body table td span.is-other-month,
+html.je-custom-bg:not(.je-login-ui) :is(bs-datepicker-container, bs-daterangepicker-container) .bs-datepicker-body table td span.disabled {
   color: rgba(255, 255, 255, 0.4) !important;
+  background: transparent !important;
 }
 
-html.je-custom-bg:not(.je-login-ui) bs-datepicker-container .bs-datepicker-head,
-html.je-custom-bg:not(.je-login-ui) bs-datepicker-container .bs-datepicker-body table td span.selected {
+html.je-custom-bg:not(.je-login-ui) :is(bs-datepicker-container, bs-daterangepicker-container) .bs-datepicker-head,
+html.je-custom-bg:not(.je-login-ui) :is(bs-datepicker-container, bs-daterangepicker-container) .bs-datepicker-body table td span.selected,
+html.je-custom-bg:not(.je-login-ui) :is(bs-datepicker-container, bs-daterangepicker-container) .bs-datepicker-body table td.selected span,
+html.je-custom-bg:not(.je-login-ui) :is(bs-datepicker-container, bs-daterangepicker-container) .bs-datepicker-body table td span[class*="select-"],
+html.je-custom-bg:not(.je-login-ui) :is(bs-datepicker-container, bs-daterangepicker-container) .bs-datepicker-body table td[class*="select-"] span {
   background: #188194 !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) :is(bs-datepicker-container, bs-daterangepicker-container) .bs-datepicker-body table td span:not(.disabled):not(.is-other-month):hover {
+  background: rgba(24, 129, 148, 0.55) !important;
   color: #fff !important;
 }
 
@@ -1141,8 +1468,10 @@ html.je-custom-bg:not(.je-login-ui) .progress-section .ng-select-container:befor
 }
 
 html.je-custom-bg:not(.je-login-ui) .progress-section .ng-dropdown-panel,
-html.je-custom-bg:not(.je-login-ui) .progress-section .ui-select-choices {
-  background: rgba(22, 32, 40, 0.9) !important;
+html.je-custom-bg:not(.je-login-ui) .progress-section .ui-select-choices,
+html.je-custom-bg:not(.je-login-ui) .progress-section .dropdown-menu,
+html.je-custom-bg:not(.je-login-ui) .ng-dropdown-panel {
+  background: rgba(22, 32, 40, 0.96) !important;
   border: 1px solid rgba(255, 255, 255, 0.28) !important;
   border-radius: 12px !important;
   color: #fff !important;
@@ -1151,15 +1480,39 @@ html.je-custom-bg:not(.je-login-ui) .progress-section .ui-select-choices {
   -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
+html.je-custom-bg:not(.je-login-ui) .progress-section .ng-dropdown-panel-items,
+html.je-custom-bg:not(.je-login-ui) .progress-section .ng-dropdown-panel .scroll-host,
+html.je-custom-bg:not(.je-login-ui) .progress-section .ui-select-choices-content,
+html.je-custom-bg:not(.je-login-ui) .ng-dropdown-panel .ng-dropdown-panel-items,
+html.je-custom-bg:not(.je-login-ui) .ng-dropdown-panel .scroll-host {
+  background: rgba(22, 32, 40, 0.96) !important;
+  color: #fff !important;
+}
+
 html.je-custom-bg:not(.je-login-ui) .progress-section .ng-option,
-html.je-custom-bg:not(.je-login-ui) .progress-section .ui-select-choices a {
+html.je-custom-bg:not(.je-login-ui) .progress-section .ui-select-choices a,
+html.je-custom-bg:not(.je-login-ui) .progress-section .dropdown-menu a,
+html.je-custom-bg:not(.je-login-ui) .progress-section .dropdown-item,
+html.je-custom-bg:not(.je-login-ui) .ng-dropdown-panel .ng-option {
   background: transparent !important;
   color: #fff !important;
 }
 
+html.je-custom-bg:not(.je-login-ui) .progress-section select option,
+html.je-custom-bg:not(.je-login-ui) .progress-section select optgroup {
+  background: #fff !important;
+  color: #1c2430 !important;
+}
+
 html.je-custom-bg:not(.je-login-ui) .progress-section .ng-option:hover,
 html.je-custom-bg:not(.je-login-ui) .progress-section .ng-option-selected,
-html.je-custom-bg:not(.je-login-ui) .progress-section .ui-select-choices a:hover {
+html.je-custom-bg:not(.je-login-ui) .progress-section .ng-option-marked,
+html.je-custom-bg:not(.je-login-ui) .progress-section .ui-select-choices a:hover,
+html.je-custom-bg:not(.je-login-ui) .progress-section .dropdown-menu a:hover,
+html.je-custom-bg:not(.je-login-ui) .progress-section .dropdown-item:hover,
+html.je-custom-bg:not(.je-login-ui) .ng-dropdown-panel .ng-option:hover,
+html.je-custom-bg:not(.je-login-ui) .ng-dropdown-panel .ng-option-selected,
+html.je-custom-bg:not(.je-login-ui) .ng-dropdown-panel .ng-option-marked {
   background: rgba(24, 129, 148, 0.55) !important;
   color: #fff !important;
 }
@@ -1169,8 +1522,17 @@ html.je-custom-bg:not(.je-login-ui) .svg-wrap-attendance svg .axis .tick text {
   fill: rgba(255, 255, 255, 0.78) !important;
 }
 
+html.je-custom-bg:not(.je-login-ui) .svg-wrap-progress svg,
+html.je-custom-bg:not(.je-login-ui) .svg-wrap-attendance svg,
+html.je-custom-bg:not(.je-login-ui) .svg-wrap-progres svg {
+  display: block;
+  overflow: hidden !important;
+  contain: paint;
+}
+
 html.je-custom-bg:not(.je-login-ui) .svg-wrap-progress svg .axis .tick .grid-line,
-html.je-custom-bg:not(.je-login-ui) .svg-wrap-attendance svg .axis .tick .grid-line {
+html.je-custom-bg:not(.je-login-ui) .svg-wrap-attendance svg .axis .tick .grid-line,
+html.je-custom-bg:not(.je-login-ui) .svg-wrap-progres svg .axis .tick .grid-line {
   stroke: rgba(255, 255, 255, 0.35) !important;
 }
 
@@ -1240,6 +1602,10 @@ html.je-custom-bg:not(.je-login-ui) .title-group .custom-checkbox input:checked 
 
 html.je-custom-bg:not(.je-login-ui) .title-group .custom-checkbox input:checked ~ .checkmarks {
   background-color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .je-materials-subject {
+  margin-left: 20px !important;
 }
 
 html.je-custom-bg:not(.je-login-ui) .title-group .ng-select,
@@ -1715,8 +2081,26 @@ html.je-custom-bg:not(.je-login-ui) .only-profile {
   -webkit-backdrop-filter: blur(var(--je-blur, 14px));
 }
 
+html.je-custom-bg:not(.je-login-ui) .modal-dialog.modal-portfolio-form {
+  width: min(500px, calc(100vw - 32px)) !important;
+  max-width: 500px !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.container-form) {
+  position: relative !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
 html.je-custom-bg:not(.je-login-ui) .modal-referals .modal-content,
 html.je-custom-bg:not(.je-login-ui) .container-form {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
   background: rgba(255, 255, 255, 0.16) !important;
   border: 1px solid rgba(255, 255, 255, 0.32) !important;
   border-radius: 16px !important;
@@ -1724,6 +2108,38 @@ html.je-custom-bg:not(.je-login-ui) .container-form {
   color: #fff !important;
   backdrop-filter: blur(var(--je-blur, 14px));
   -webkit-backdrop-filter: blur(var(--je-blur, 14px));
+}
+
+html.je-custom-bg:not(.je-login-ui) .container-form .form,
+html.je-custom-bg:not(.je-login-ui) .container-form .form-control,
+html.je-custom-bg:not(.je-login-ui) .container-form textarea,
+html.je-custom-bg:not(.je-login-ui) .container-form ng-select,
+html.je-custom-bg:not(.je-login-ui) .container-form .ng-select,
+html.je-custom-bg:not(.je-login-ui) .container-form .submit,
+html.je-custom-bg:not(.je-login-ui) .container-form .add-comment {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .container-form .exit-portfolio-modal {
+  position: absolute !important;
+  left: auto !important;
+  right: 14px !important;
+  top: 10px !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .container-form .name-form,
+html.je-custom-bg:not(.je-login-ui) .container-form label,
+html.je-custom-bg:not(.je-login-ui) .container-form .exit-portfolio-modal span {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .container-form .add-comment,
+html.je-custom-bg:not(.je-login-ui) .container-form .add-comment span {
+  color: #b7e4ee !important;
 }
 
 html.je-custom-bg:not(.je-login-ui) .container-form .form-control,
@@ -1755,4 +2171,1104 @@ html.je-custom-bg:not(.je-login-ui) .modal-referals .table-row {
 html.je-custom-bg:not(.je-login-ui) .modal-referals .exit-portfolio-modal span,
 html.je-custom-bg:not(.je-login-ui) .profile-section .exit-portfolio-modal span {
   color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) :is(
+  .content-awards,
+  .awards-container,
+  .awards-block,
+  .awards-section,
+  .content-rewards,
+  .rewards-container,
+  .rewards-section,
+  .rewards-block,
+  .rewards-content
+) {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  color: #fff !important;
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
+}
+
+html.je-custom-bg:not(.je-login-ui) .overflow:has(.awards-section),
+html.je-custom-bg:not(.je-login-ui) .awards-section,
+html.je-custom-bg:not(.je-login-ui) .awards-section .row,
+html.je-custom-bg:not(.je-login-ui) .awards-section .item {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .overflow:has(.awards-section) > .row,
+html.je-custom-bg:not(.je-login-ui) .awards-section > .row {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: auto !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .awards-section .item .content-awards,
+html.je-custom-bg:not(.je-login-ui) .superbaidge,
+html.je-custom-bg:not(.je-login-ui) .description-of-awards {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  color: #fff !important;
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
+}
+
+html.je-custom-bg:not(.je-login-ui) :is(
+  .content-awards,
+  .awards-container,
+  .awards-block,
+  .awards-section,
+  .content-rewards,
+  .rewards-container,
+  .rewards-section,
+  .rewards-block,
+  .rewards-content
+):has(:is(
+  .content-awards,
+  .awards-container,
+  .awards-block,
+  .awards-section,
+  .content-rewards,
+  .rewards-container,
+  .rewards-section,
+  .rewards-block,
+  .rewards-content
+)) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) :is(
+  .content-awards,
+  .awards-container,
+  .awards-block,
+  .awards-section,
+  .content-rewards,
+  .rewards-container,
+  .rewards-section,
+  .rewards-block,
+  .rewards-content,
+  .superbaidge,
+  .description-of-awards
+) :is(h1, h2, h3, h4, h5, h6, p, a, label, li, th, td, small, dt, dd, span, .title, .header) {
+  color: #fff !important;
+  border-bottom-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+html.je-custom-bg.je-page-awards:not(.je-login-ui) .content,
+html.je-custom-bg.je-page-awards:not(.je-login-ui) .content .wrapper,
+html.je-custom-bg:has(.sidebar .rewards-item.active):not(.je-login-ui) .content,
+html.je-custom-bg:has(.sidebar .rewards-item.active):not(.je-login-ui) .content .wrapper,
+html.je-custom-bg:has(.sidebar .rewards-item a.active):not(.je-login-ui) .content,
+html.je-custom-bg:has(.sidebar .rewards-item a.active):not(.je-login-ui) .content .wrapper,
+html.je-custom-bg:has(.sidebar .rewards-item .active):not(.je-login-ui) .content,
+html.je-custom-bg:has(.sidebar .rewards-item .active):not(.je-login-ui) .content .wrapper {
+  overflow: visible !important;
+}
+
+html.je-custom-bg.je-page-awards:not(.je-login-ui) .content .wrapper > ng-component > div,
+html.je-custom-bg:has(.sidebar .rewards-item.active):not(.je-login-ui) .content .wrapper > ng-component > div,
+html.je-custom-bg:has(.sidebar .rewards-item a.active):not(.je-login-ui) .content .wrapper > ng-component > div,
+html.je-custom-bg:has(.sidebar .rewards-item .active):not(.je-login-ui) .content .wrapper > ng-component > div {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  flex-grow: 0 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .news-section,
+html.je-custom-bg:not(.je-login-ui) .news-section .row,
+html.je-custom-bg:not(.je-login-ui) .news-section .item {
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .news-section > .row {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: auto !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .news-section .item .news-container,
+html.je-custom-bg:not(.je-login-ui) .news-section .big-news-container {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
+}
+
+html.je-custom-bg:not(.je-login-ui) .news-section .item .news-container.viewed {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .news-section .item .news-container .logo,
+html.je-custom-bg:not(.je-login-ui) .news-section .item .news-container .date,
+html.je-custom-bg:not(.je-login-ui) .news-section .big-news-container,
+html.je-custom-bg:not(.je-login-ui) .news-section .big-news-container blockquote,
+html.je-custom-bg:not(.je-login-ui) .news-modal-content,
+html.je-custom-bg:not(.je-login-ui) .news-modal-content .title {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .news-section .item .news-container .date {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .news-section .item .news-container .logo hr {
+  background-color: rgba(255, 255, 255, 0.45) !important;
+  border: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .news-modal-content a {
+  color: #19c3e0 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.news-modal-content) .close-btn {
+  background: transparent !important;
+  border: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.news-modal-content) .close-btn svg line,
+html.je-custom-bg:not(.je-login-ui) .news-modal .close-btn svg line {
+  stroke: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.big-news-container),
+html.je-custom-bg:not(.je-login-ui) .news-modal .modal-content {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
+  color: #fff !important;
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal .big-news-container,
+html.je-custom-bg:not(.je-login-ui) .news-modal-content {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal .big-news-container :is(p, div, span, li, ul, ol, h1, h2, h3, h4, h5, h6, td, th, strong, em, blockquote),
+html.je-custom-bg:not(.je-login-ui) .news-modal-content :is(p, div, span, li, ul, ol, h1, h2, h3, h4, h5, h6, td, th, strong, em, blockquote) {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal .big-news-container a,
+html.je-custom-bg:not(.je-login-ui) .news-modal-content a {
+  color: #19c3e0 !important;
+}
+
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .feedback-section .feedback-col {
+  background: var(--je-card) !important;
+  border: 1px solid var(--je-line) !important;
+  border-top: 3px solid var(--je-accent) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .feedback-section,
+html.je-custom-bg:not(.je-login-ui) .feedback-section .feedback-col,
+html.je-custom-bg:not(.je-login-ui) .feedback-section .list-reviews,
+html.je-custom-bg:not(.je-login-ui) .feedback-section .title-row,
+html.je-custom-bg:not(.je-login-ui) .feedback-section .title-comment,
+html.je-custom-bg:not(.je-login-ui) .feedback-section .feedback-content,
+html.je-custom-bg:not(.je-login-ui) .feedback-section .list-conditions {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .feedback-section .feedback-col {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-top: 3px solid #188194 !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
+}
+
+html.je-custom-bg:not(.je-login-ui) .feedback-section .list-reviews {
+  border-bottom-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .feedback-section .date-block {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .feedback-section .feedback-col hr {
+  background-color: rgba(255, 255, 255, 0.45) !important;
+  border: none !important;
+}
+
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .portfolio-section .conteiner-portfolio {
+  background: var(--je-card) !important;
+  border: 1px solid var(--je-line) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .portfolio-section .conteiner-portfolio {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  color: #fff !important;
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
+}
+
+html.je-custom-bg:not(.je-login-ui) .portfolio-section .title-portfolio {
+  display: inline-block !important;
+  width: fit-content !important;
+  padding: 8px 16px !important;
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 12px !important;
+  backdrop-filter: blur(var(--je-blur, 14px)) !important;
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px)) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .portfolio-section .title-portfolio span,
+html.je-custom-bg:not(.je-login-ui) .portfolio-section .add-portfolio span {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .portfolio-section .all-name-spec {
+  background: #fff !important;
+  color: #1c2430 !important;
+  border-radius: 12px !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .portfolio-section .info-content {
+  background: #fff !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 24px rgba(20, 32, 48, 0.18) !important;
+  color: #1c2430 !important;
+  z-index: 40 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .portfolio-section .info-content .header-info,
+html.je-custom-bg:not(.je-login-ui) .portfolio-section .info-content p,
+html.je-custom-bg:not(.je-login-ui) .portfolio-section .info-content p span,
+html.je-custom-bg:not(.je-login-ui) .portfolio-section .info-content .price {
+  color: #1c2430 !important;
+  border-color: #e3e7eb !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .portfolio-section .info-content p span {
+  color: #6b7585 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .portfolio-section .last-block .plus {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 3px dashed rgba(255, 255, 255, 0.55) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-portfolio-form .ng-select,
+html.je-custom-bg:not(.je-login-ui) .modal-portfolio-form .ng-select-container {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-portfolio-form .ng-value-container {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-portfolio-form .ng-value,
+html.je-custom-bg:not(.je-login-ui) .modal-portfolio-form .ng-placeholder,
+html.je-custom-bg:not(.je-login-ui) .modal-portfolio-form .ng-input > input,
+html.je-custom-bg:not(.je-login-ui) .modal-portfolio-form .name-form {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-portfolio-form .ng-dropdown-panel,
+html.je-custom-bg:not(.je-login-ui) .modal-portfolio-form .ng-dropdown-panel-items {
+  background: rgba(22, 32, 40, 0.94) !important;
+  color: #fff !important;
+  border-radius: 12px !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-portfolio-form .ng-dropdown-panel {
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  overflow: hidden !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-portfolio-form .ng-dropdown-panel-items {
+  border: none !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  max-height: 240px !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-portfolio-form .ng-option,
+html.je-custom-bg:not(.je-login-ui) .modal-portfolio-form .ng-option span {
+  background: transparent !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-portfolio-form .ng-option:hover,
+html.je-custom-bg:not(.je-login-ui) .modal-portfolio-form .ng-option-selected {
+  background: rgba(24, 129, 148, 0.55) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-portfolio-form .ng-option:first-child {
+  border-top-left-radius: 11px !important;
+  border-top-right-radius: 11px !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-portfolio-form .ng-option:last-child {
+  border-bottom-left-radius: 11px !important;
+  border-bottom-right-radius: 11px !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .container-form .file-upload {
+  position: relative !important;
+  left: auto !important;
+  display: flex !important;
+  justify-content: center !important;
+  height: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .container-form .file-upload .field {
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .container-form .file-upload .field .button {
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  width: auto !important;
+  max-width: 100% !important;
+  height: 44px !important;
+  line-height: 44px !important;
+  padding: 0 28px !important;
+  border-radius: 12px !important;
+  background-color: #188194 !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .container-form .file-upload mark {
+  display: block !important;
+  width: 100% !important;
+  padding: 8px 0 0 !important;
+  line-height: 1.3 !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .container-form .file-upload mark:empty {
+  display: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .container-form .file-upload input[type="file"] {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  cursor: pointer !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-portfolio-img .modal-content,
+html.je-custom-bg:not(.je-login-ui) .modal-portfolio-pdf .modal-content {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
+}
+
+html.je-theme:not(.je-login-ui) .faq-section .card-header,
+html.je-theme:not(.je-login-ui) .faq-section .card-body,
+html.je-theme:not(.je-login-ui) .faq-section .panel-body,
+html.je-theme:not(.je-login-ui) .faq-section .item .faq-item {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  height: auto !important;
+}
+
+html.je-theme:not(.je-login-ui) .faq-section .card-header .item {
+  margin-bottom: 0 !important;
+}
+
+html.je-theme:not(.je-login-ui) .faq-section .card-header .faq-item,
+html.je-theme:not(.je-login-ui) .faq-section .item .faq-item {
+  padding: 18px 28px !important;
+}
+
+html.je-theme:not(.je-login-ui) .faq-section .faq-details {
+  align-items: center !important;
+}
+
+html.je-theme:not(.je-login-ui) .faq-section .img-arrow {
+  display: flex !important;
+  align-items: center !important;
+}
+
+html.je-theme:not(.je-login-ui) .faq-section .img-arrow img {
+  margin-top: 0 !important;
+  transition: transform 0.2s ease !important;
+}
+
+html.je-theme:not(.je-login-ui) .faq-section .panel .card {
+  transition: background 0.2s ease, border-color 0.2s ease !important;
+}
+
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .faq-section .panel .card:hover {
+  background: #f7fbfc !important;
+  border-color: #c5d5da !important;
+}
+
+html.je-theme:not(.je-login-ui) .faq-section .panel-open .faq-content {
+  animation: je-faq-in 0.2s ease;
+}
+
+@keyframes je-faq-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html.je-theme:not(.je-login-ui) .faq-section .panel-body,
+html.je-theme:not(.je-login-ui) .faq-section .card-body {
+  padding: 0 28px 18px !important;
+}
+
+html.je-theme:not(.je-login-ui) .faq-section .faq-content {
+  margin-top: 0 !important;
+}
+
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .faq-section .panel .card {
+  background: var(--je-card) !important;
+  border: 1px solid var(--je-line) !important;
+  border-left: 3px solid var(--je-accent) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .faq-section h4,
+html.je-custom-bg:not(.je-login-ui) .faq-section .bold,
+html.je-custom-bg:not(.je-login-ui) .faq-section .faq-content,
+html.je-custom-bg:not(.je-login-ui) .faq-section .faq-content :is(p, div, span, li, ul, ol, strong, em) {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .faq-section .faq-content a {
+  color: #19c3e0 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .faq-section .panel .card:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .faq-section .panel .card {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-left: 3px solid #188194 !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  color: #fff !important;
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
+}
+
+html.je-custom-bg:not(.je-login-ui) .faq-section .img-arrow img {
+  filter: brightness(0) invert(1);
+}
+
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .contacts-section .contacts-block,
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .contacts-section .social-block {
+  background: var(--je-card) !important;
+  border: 1px solid var(--je-line) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .contacts-section .social-block {
+  border-top: 3px solid var(--je-accent) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .contacts-section .contacts-block,
+html.je-custom-bg:not(.je-login-ui) .contacts-section .social-block {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
+}
+
+html.je-custom-bg:not(.je-login-ui) .contacts-section .social-block {
+  border-top: 3px solid #188194 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .contacts-section :is(
+  .title,
+  .name,
+  .contacts-content,
+  .contacts-content span,
+  .name-address,
+  .name-phone,
+  .street,
+  .room-contacts,
+  .learning-contacts,
+  .schedule-block,
+  .happy-manager,
+  .soc-network__subscribes,
+  .cursive,
+  .bold
+) {
+  color: #fff !important;
+  border-bottom-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .contacts-section .contacts-content a,
+html.je-custom-bg:not(.je-login-ui) .contacts-section .map-link {
+  color: #19c3e0 !important;
+  border-bottom-color: rgba(25, 195, 224, 0.7) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .contacts-section .map span,
+html.je-custom-bg:not(.je-login-ui) .contacts-section .file-upload mark {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .contacts-section .form-control,
+html.je-custom-bg:not(.je-login-ui) .contacts-section textarea,
+html.je-custom-bg:not(.je-login-ui) .contacts-section select {
+  background-color: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .contacts-section .form-control::placeholder,
+html.je-custom-bg:not(.je-login-ui) .contacts-section textarea::placeholder {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .contacts-section .rail-select .select-side {
+  background: transparent !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .contacts-section .rail-select .select-side:before {
+  filter: brightness(0) invert(1);
+}
+
+html.je-custom-bg:not(.je-login-ui) .contacts-section .submit button,
+html.je-custom-bg:not(.je-login-ui) .contacts-section .button--contacts {
+  border: none !important;
+  border-radius: 12px !important;
+  background-color: #188194 !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .contacts-section .file-array {
+  background: rgba(22, 32, 40, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
+}
+
+html.je-custom-bg:not(.je-login-ui) .contacts-section .file-array div,
+html.je-custom-bg:not(.je-login-ui) .contacts-section .file-array span {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-map-info .modal-content,
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.order-sent) {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
+  color: #fff !important;
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-map-info .border,
+html.je-custom-bg:not(.je-login-ui) .order-sent {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-map-info iframe {
+  border: 8px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 12px !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .order-sent .text,
+html.je-custom-bg:not(.je-login-ui) .order-sent .exit-basket span {
+  color: #fff !important;
+}
+
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .signal-form-container,
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .signal-list-container {
+  background: var(--je-card) !important;
+  border: 1px solid var(--je-line) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .signal-main-wrapper,
+html.je-custom-bg:not(.je-login-ui) .complaints {
+  background: transparent !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .title-signal,
+html.je-custom-bg:not(.je-login-ui) .complaints__title {
+  display: inline-block !important;
+  width: fit-content !important;
+  margin: 0 0 12px 20px !important;
+  padding: 8px 16px !important;
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 12px !important;
+  backdrop-filter: blur(var(--je-blur, 14px)) !important;
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px)) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .title-signal.second {
+  margin-top: 20px !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) directors-comp.complaints__form,
+html.je-custom-bg:not(.je-login-ui) .complaints__form {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .signal-section,
+html.je-custom-bg:not(.je-login-ui) .signal-list-section,
+html.je-custom-bg:not(.je-login-ui) .complaints__form {
+  isolation: isolate;
+  box-sizing: border-box !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.22) !important;
+  backdrop-filter: blur(var(--je-blur, 14px)) !important;
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px)) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .signal-form-container,
+html.je-custom-bg:not(.je-login-ui) .signal-list-container {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .signal-modal-container {
+  isolation: isolate;
+  background: rgba(255, 255, 255, 0.16) !important;
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  backdrop-filter: blur(var(--je-blur, 14px)) !important;
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px)) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.signal-modal) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) :is(.title-form, .custom-checkbox, .quickly-checkbox, label),
+html.je-custom-bg:not(.je-login-ui) .signal-list-section :is(.header-list, .row-container-list, .date, .day-in-work, .status, .signal, .control),
+html.je-custom-bg:not(.je-login-ui) .signal-modal :is(.name, .date, .text-signal-block, .author-block, .executor-block) {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) .custom-checkbox .label,
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) .quickly-checkbox .label {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) .custom-checkbox input:checked ~ .label,
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) .quickly-checkbox input:checked ~ .label {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .signal-list-section .row-container-list:nth-child(2n + 1) {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) textarea,
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) select,
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) .form-control {
+  background-color: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) select,
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) select::picker(select) {
+  appearance: base-select !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 16px center !important;
+  background-size: 12px 8px !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) select::picker-icon {
+  display: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) select::picker(select) {
+  background: rgba(22, 32, 40, 0.94) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  padding: 6px !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  width: max-content !important;
+  min-inline-size: max-content !important;
+  max-inline-size: max-content !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) select:open::picker(select) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) select option {
+  display: flex !important;
+  align-items: center !important;
+  align-self: stretch !important;
+  flex: 1 0 auto !important;
+  width: 100% !important;
+  min-inline-size: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  background: transparent !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  padding: 8px 12px !important;
+  white-space: nowrap !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) select option::checkmark {
+  display: none !important;
+  content: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) select option:hover,
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) select option:focus,
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) select option:checked:not([disabled]) {
+  background: rgba(24, 129, 148, 0.55) !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) textarea::placeholder,
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) .form-control.ng-invalid.ng-dirty,
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) .form-control.invalid {
+  border-color: #ff8fa3 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) .signal-error {
+  color: #ff8fa3 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) .submit button {
+  border: none !important;
+  border-radius: 12px !important;
+  background-color: #188194 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) :is(.signal-section, .complaints, .message-form-to-director) .submit .cancel {
+  background-color: rgba(255, 255, 255, 0.22) !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .signal-modal .author-block {
+  border-bottom-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .signal-modal .text-signal-block {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-radius: 12px !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .signal-modal .signal-exit-block {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) :has(> .shop-section) > p.title,
+html.je-custom-bg:not(.je-login-ui) :has(> .shop-section) > .header,
+html.je-custom-bg:not(.je-login-ui) :has(> .shop-section) > .header .available-tools,
+html.je-custom-bg:not(.je-login-ui) :has(> .shop-section) > .header .available-tools .title,
+html.je-custom-bg:not(.je-login-ui) :has(> .shop-section) > .header .basket span,
+html.je-custom-bg:not(.je-login-ui) :has(> .shop-section) > .header .my-buy span {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) :has(> .shop-section) > p.title .active-type,
+html.je-custom-bg:not(.je-login-ui) :has(> .shop-section) > .header .basket span,
+html.je-custom-bg:not(.je-login-ui) :has(> .shop-section) > .header .my-buy span {
+  border-bottom-color: rgba(255, 255, 255, 0.7) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .shop-section .item .product-block {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
+  color: #fff !important;
+  overflow: hidden;
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
+}
+
+html.je-custom-bg:not(.je-login-ui) .shop-section .item .product-block .product-img,
+html.je-custom-bg:not(.je-login-ui) .modal-product .product-block .product-img-wrapper {
+  border-bottom-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .shop-section .item .product-block .product-img .on-hover,
+html.je-custom-bg:not(.je-login-ui) .shop-section .item .not-available .product-img .on-never-available,
+html.je-custom-bg:not(.je-login-ui) .modal-product .not-available .product-img .on-hover-available {
+  background-color: rgba(12, 20, 28, 0.4) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .shop-section .item .product-block .product-name .name,
+html.je-custom-bg:not(.je-login-ui) .shop-section .item .product-block .item-footer,
+html.je-custom-bg:not(.je-login-ui) .shop-section .item .product-block .item-footer .price,
+html.je-custom-bg:not(.je-login-ui) .shop-section .item .product-block .item-footer .price span {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .shop-section .item .product-block .product-name .quantity,
+html.je-custom-bg:not(.je-login-ui) .modal-product .product-block .item-footer .quantity {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .shop-section .item .not-available .product-name .name,
+html.je-custom-bg:not(.je-login-ui) .shop-section .item .not-available .item-footer .price span,
+html.je-custom-bg:not(.je-login-ui) .modal-product .not-available .item-footer .price span {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .shop-section .item .not-available .product-name .quantity-not,
+html.je-custom-bg:not(.je-login-ui) .modal-product .not-available .item-footer .quantity-not {
+  color: #ff8fa3 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .shop-section .item .product-block .item-footer button,
+html.je-custom-bg:not(.je-login-ui) .shop-section .more-products p,
+html.je-custom-bg:not(.je-login-ui) .modal-product .product-block .item-footer button,
+html.je-custom-bg:not(.je-login-ui) .modal-basket .basket .dispatch button {
+  border-radius: 12px !important;
+  background-color: #188194 !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .shop-section .item .not-available .item-footer button,
+html.je-custom-bg:not(.je-login-ui) .modal-product .not-available .item-footer button,
+html.je-custom-bg:not(.je-login-ui) .modal-basket .basket .dispatch button.not-available {
+  background-color: rgba(255, 255, 255, 0.22) !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.modal-product),
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.modal-basket),
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.my-purchases),
+html.je-custom-bg:not(.je-login-ui) .order-sent,
+html.je-custom-bg:not(.je-login-ui) .order-sent .modal-content {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
+  color: #fff !important;
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-product .product-block,
+html.je-custom-bg:not(.je-login-ui) .modal-basket .basket,
+html.je-custom-bg:not(.je-login-ui) .my-purchases {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-product .product-block .product-name .name,
+html.je-custom-bg:not(.je-login-ui) .modal-product .product-block .product-name .description,
+html.je-custom-bg:not(.je-login-ui) .modal-product .product-block .item-footer .price,
+html.je-custom-bg:not(.je-login-ui) .modal-product .product-block .item-footer .price span,
+html.je-custom-bg:not(.je-login-ui) .modal-basket .basket .title,
+html.je-custom-bg:not(.je-login-ui) .modal-basket .basket p,
+html.je-custom-bg:not(.je-login-ui) .modal-basket .basket .product,
+html.je-custom-bg:not(.je-login-ui) .modal-basket .basket .block-all .all-container,
+html.je-custom-bg:not(.je-login-ui) .my-purchases .title {
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-content:has(.modal-product) .exit span,
+html.je-custom-bg:not(.je-login-ui) .modal-basket .basket .exit-basket span,
+html.je-custom-bg:not(.je-login-ui) .order-sent .exit-basket span,
+html.je-custom-bg:not(.je-login-ui) .my-purchases .exit-purchases span {
+  background-color: rgba(255, 255, 255, 0.22) !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-basket .basket .product,
+html.je-custom-bg:not(.je-login-ui) .modal-basket .basket .block-all .all-container,
+html.je-custom-bg:not(.je-login-ui) .modal-basket .basket .product .no-img {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-basket .basket .product .counter .minus,
+html.je-custom-bg:not(.je-login-ui) .modal-basket .basket .product .counter .plus,
+html.je-custom-bg:not(.je-login-ui) .modal-basket .basket .product .counter input,
+html.je-custom-bg:not(.je-login-ui) .modal-basket .basket .comment .comment-field textarea {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-basket .basket .comment .comment-field textarea {
+  border-radius: 12px !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-basket .basket .comment .add-comment {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-basket .basket .product .delete {
+  filter: brightness(0) invert(1);
+}
+
+html.je-custom-bg:not(.je-login-ui) .modal-basket .basket .block-all .all-container .coin .points-not,
+html.je-custom-bg:not(.je-login-ui) .modal-basket .basket .block-all .all-container .cristal .points-not,
+html.je-custom-bg:not(.je-login-ui) .modal-basket .error-form {
+  color: #ff8fa3 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .my-purchases .accordion .header-accordion,
+html.je-custom-bg:not(.je-login-ui) .my-purchases .accordion .panel-group .panel .card .show {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .my-purchases .accordion .panel-group .panel .card,
+html.je-custom-bg:not(.je-login-ui) .my-purchases .accordion .panel-group .panel .card .card-header,
+html.je-custom-bg:not(.je-login-ui) .my-purchases .accordion .panel-group .panel .card .card-body {
+  background: transparent !important;
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .my-purchases .accordion .panel-group .panel .card .card-header .clearfix,
+html.je-custom-bg:not(.je-login-ui) .my-purchases .accordion .panel-group .panel .card .card-header .clearfix .status-closed,
+html.je-custom-bg:not(.je-login-ui) .my-purchases .accordion .panel-group .panel .card .show .card-body,
+html.je-custom-bg:not(.je-login-ui) .my-purchases .accordion .panel-group .panel .card .show .card-body .product,
+html.je-custom-bg:not(.je-login-ui) .my-purchases .accordion .panel-group .panel .card .show .card-body .product-header {
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
 }

@@ -10,13 +10,49 @@ const EXTRA_NAV = [
   ["contacts-item", "Контакты"],
   ["signal-item", "Обращения"],
   ["complaints", "Жалобы"],
-  ["vacancy-item", "Вакансии"],
-  ["meal-item", "Питание"],
-  ["food-pay-item", "Оплата питания"],
-  ["manual-item", "Инструкция"],
 ];
 
+const MAX_BG_BYTES = 50 * 1024 * 1024;
+
+const AI_DEFAULTS = {
+  openai: "gpt-4o-mini",
+  deepseek: "deepseek-chat",
+  anthropic: "claude-sonnet-4-5",
+  groq: "llama-3.3-70b-versatile",
+  gemini: "gemini-2.5-flash",
+  openrouter: "openai/gpt-4o-mini",
+  custom: "",
+};
+const AI_KNOWN_MODELS = new Set(Object.values(AI_DEFAULTS).filter(Boolean));
+
+function syncAiFields() {
+  const provider = $("aiProvider").value || "openai";
+  const custom = provider === "custom";
+  $("aiBaseWrap").hidden = !custom;
+  $("aiApiWrap").hidden = !custom;
+  const model = $("aiModel");
+  if (!model.value.trim() || AI_KNOWN_MODELS.has(model.value.trim())) {
+    model.value = AI_DEFAULTS[provider] || "";
+  }
+}
+
+async function ensureAiOrigin() {
+  const provider = $("aiProvider").value || "openai";
+  const key = $("aiKey").value.trim();
+  if (!key || provider !== "custom") return;
+  let url;
+  try {
+    url = new URL($("aiBaseUrl").value.trim());
+  } catch (e) {
+    throw new Error("Укажи адрес API, начиная с https://");
+  }
+  if (url.protocol !== "https:") throw new Error("Адрес API должен начинаться с https://");
+  const ok = await chrome.permissions.request({ origins: [url.origin + "/*"] });
+  if (!ok) throw new Error("Без разрешения браузер не пустит запрос к этому адресу");
+}
+
 let customBackground = "";
+let pendingMedia;
 
 function renderChecks(hidden) {
   const set = new Set(hidden || []);
@@ -31,9 +67,53 @@ function renderChecks(hidden) {
     "</div>";
 }
 
-function showPreview(url) {
+function showPreview(url, kind) {
   const box = $("bgPreview");
-  box.style.backgroundImage = url ? `url("${url.replace(/"/g, "")}")` : "";
+  box.innerHTML = "";
+  box.style.backgroundImage = "";
+  if (!url) return;
+  const video = kind === "video" || /^data:video\//i.test(url);
+  if (video) {
+    const el = document.createElement("video");
+    el.src = url;
+    el.muted = true;
+    el.defaultMuted = true;
+    el.loop = true;
+    el.autoplay = true;
+    el.playsInline = true;
+    el.setAttribute("muted", "");
+    el.setAttribute("playsinline", "");
+    box.appendChild(el);
+    el.play().catch(() => {});
+    return;
+  }
+  box.style.backgroundImage = `url("${url.replace(/"/g, "")}")`;
+}
+
+function mediaKind(file) {
+  const type = (file.type || "").toLowerCase();
+  const name = (file.name || "").toLowerCase();
+  if (type === "image/gif" || name.endsWith(".gif")) return "gif";
+  if (type === "video/mp4" || name.endsWith(".mp4")) return "video";
+  if (type.startsWith("image/")) return "image";
+  return "";
+}
+
+function readAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ""));
+    reader.onerror = () => reject(reader.error || new Error("read"));
+    reader.readAsDataURL(file);
+  });
+}
+
+function withMime(dataUrl, mime) {
+  const mark = ";base64";
+  const at = dataUrl.indexOf(mark);
+  if (at === -1) return dataUrl;
+  if (dataUrl.startsWith("data:" + mime)) return dataUrl;
+  return "data:" + mime + dataUrl.slice(at);
 }
 
 function readImage(file) {
@@ -64,20 +144,53 @@ function readImage(file) {
   });
 }
 
+function pageTheme(value) {
+  const theme = value === "dark" || value === "light" ? value : "auto";
+  const dark = theme === "dark" || (theme === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.classList.toggle("dark", dark);
+}
+
+document.querySelectorAll('input[name="theme"]').forEach((input) => {
+  input.addEventListener("change", () => pageTheme(input.value));
+});
+
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+  const picked = document.querySelector('input[name="theme"]:checked');
+  pageTheme(picked ? picked.value : "auto");
+});
+
 async function load() {
   const s = await storage.getSettings();
   $("enabled").checked = !!s.enabled;
   $("customLoginUI").checked = !!s.customLoginUI;
   $("journalTheme").checked = s.journalTheme !== false;
+  const theme = s.theme === "dark" || s.theme === "light" ? s.theme : "auto";
+  const themeInput = document.querySelector('input[name="theme"][value="' + theme + '"]');
+  if (themeInput) themeInput.checked = true;
+  pageTheme(theme);
   $("hideAds").checked = !!s.hideAds;
   $("hideHomeworkHelp").checked = !!s.hideHomeworkHelp;
   $("autoRateLessons").checked = s.autoRateLessons !== false;
   customBackground = s.customBackground || "";
-  showPreview(customBackground);
+  pendingMedia = undefined;
+  if (customBackground === "file") {
+    const media = await storage.getBackground();
+    showPreview((media && media.dataUrl) || "", (media && media.kind) || "");
+  } else {
+    showPreview(customBackground, /^data:video\//i.test(customBackground) ? "video" : "");
+  }
   const blur = Number.isFinite(Number(s.blur)) ? Number(s.blur) : 14;
   $("blur").value = String(blur);
   $("blurValue").textContent = String(blur);
   renderChecks(s.hiddenNav);
+  const providers = new Set(Object.keys(AI_DEFAULTS));
+  $("aiProvider").value = providers.has(s.aiProvider) ? s.aiProvider : "openai";
+  $("aiModel").value = s.aiModel || AI_DEFAULTS[$("aiProvider").value] || "";
+  $("aiKey").value = s.aiKey || "";
+  $("aiBaseUrl").value = s.aiBaseUrl || "";
+  $("aiApi").value = s.aiApi === "responses" || s.aiApi === "chat" ? s.aiApi : "auto";
+  $("aiBaseWrap").hidden = $("aiProvider").value !== "custom";
+  $("aiApiWrap").hidden = $("aiProvider").value !== "custom";
   $("version").textContent = "v" + chrome.runtime.getManifest().version;
 }
 
@@ -90,12 +203,18 @@ function collect() {
     autoHighlight: false,
     customLoginUI: $("customLoginUI").checked,
     journalTheme: $("journalTheme").checked,
+    theme: (document.querySelector('input[name="theme"]:checked') || {}).value || "auto",
     hideAds: $("hideAds").checked,
     hideHomeworkHelp: $("hideHomeworkHelp").checked,
     autoRateLessons: $("autoRateLessons").checked,
-    customBackground,
+    customBackground: pendingMedia ? "file" : customBackground,
     blur: Number($("blur").value),
     hiddenNav,
+    aiProvider: $("aiProvider").value || "openai",
+    aiModel: $("aiModel").value.trim(),
+    aiKey: $("aiKey").value.trim(),
+    aiBaseUrl: $("aiBaseUrl").value.trim(),
+    aiApi: $("aiApi").value === "responses" || $("aiApi").value === "chat" ? $("aiApi").value : "auto",
   };
 }
 
@@ -112,10 +231,23 @@ $("bgFile").addEventListener("change", async (e) => {
   const file = e.target.files && e.target.files[0];
   e.target.value = "";
   if (!file) return;
+  const kind = mediaKind(file);
+  if (!kind) {
+    note("Нужна картинка, GIF или MP4");
+    return;
+  }
+  if (file.size > MAX_BG_BYTES) {
+    note("Файл больше 50 МБ. Выберите меньше.");
+    return;
+  }
   try {
-    customBackground = await readImage(file);
-    showPreview(customBackground);
-    note("Картинка выбрана. Нажмите «Сохранить».");
+    let dataUrl = kind === "image" ? await readImage(file) : await readAsDataUrl(file);
+    if (kind === "gif") dataUrl = withMime(dataUrl, "image/gif");
+    if (kind === "video") dataUrl = withMime(dataUrl, "video/mp4");
+    pendingMedia = { kind, dataUrl };
+    customBackground = "file";
+    showPreview(dataUrl, kind);
+    note("Файл выбран. Нажмите «Сохранить».");
   } catch (err) {
     note("Не удалось прочитать файл");
   }
@@ -127,22 +259,45 @@ $("blur").addEventListener("input", () => {
 
 $("bgClear").addEventListener("click", () => {
   customBackground = "";
+  pendingMedia = null;
   showPreview("");
   note("Фон будет убран после сохранения");
 });
 
+$("aiProvider").addEventListener("change", syncAiFields);
+
 $("save").addEventListener("click", async () => {
+  const next = collect();
   try {
-    const next = collect();
-    await storage.setSettings(next);
+    await ensureAiOrigin();
+  } catch (err) {
+    note(err.message || "Не удалось разрешить адрес API");
+    return;
+  }
+  try {
+    if (pendingMedia === null) {
+      await storage.setSettings(next);
+      await storage.setBackground(null);
+    } else {
+      if (pendingMedia) await storage.setBackground(pendingMedia);
+      await storage.setSettings(next);
+    }
     const saved = await storage.getSettings();
     if ((next.customBackground || "") !== (saved.customBackground || "")) {
-      note("Фон не записался. Выберите картинку меньше и сохраните снова.");
+      note("Фон не записался. Выберите файл меньше и сохраните снова.");
       return;
     }
+    if (next.customBackground === "file") {
+      const media = await storage.getBackground();
+      if (!media || !media.dataUrl) {
+        note("Фон не записался. Выберите файл меньше и сохраните снова.");
+        return;
+      }
+    }
+    pendingMedia = undefined;
     note(next.customBackground ? "Сохранено, фон записан" : "Сохранено");
   } catch (err) {
-    note("Не удалось сохранить фон. Попробуйте картинку меньше.");
+    note("Не удалось сохранить фон. Попробуйте файл меньше.");
   }
 });
 

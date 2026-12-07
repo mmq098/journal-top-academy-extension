@@ -22,15 +22,24 @@
           <span class="label">Спокойное оформление<br /><small class="muted">Ровный фон, тёмное меню, белые блоки</small></span>
           <input type="checkbox" id="journalTheme" />
         </label>
+        <fieldset class="nav-list">
+          <legend>Фон</legend>
+          <p class="muted">При первом запуске берётся тема браузера. Фон с мягким оттенком, меню остаётся стеклянным.</p>
+          <div class="checks">
+            <label class="check"><input type="radio" name="theme" value="auto" /> Как в браузере</label>
+            <label class="check"><input type="radio" name="theme" value="light" /> Светлый</label>
+            <label class="check"><input type="radio" name="theme" value="dark" /> Тёмный</label>
+          </div>
+        </fieldset>
         <div class="field">
           <span class="label">Свой фон</span>
-          <p class="muted">Картинка растягивается на всю ширину и высоту экрана.</p>
+          <p class="muted">Картинка, GIF или MP4 растягивается на весь экран. Видео играет по кругу и без звука.</p>
           <div class="bg-row">
             <div class="preview" id="bgPreview"></div>
             <div class="bg-actions">
               <label class="btn">
-                Выбрать картинку
-                <input type="file" id="bgFile" accept="image/*" hidden />
+                Выбрать файл
+                <input type="file" id="bgFile" accept="image/*,.gif,video/mp4,.mp4" hidden />
               </label>
               <button type="button" class="btn ghost" id="bgClear">Убрать фон</button>
             </div>

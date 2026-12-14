@@ -26,19 +26,26 @@ const AI_DEFAULTS = {
 const AI_KNOWN_MODELS = new Set(Object.values(AI_DEFAULTS).filter(Boolean));
 
 function syncAiFields() {
-  const provider = $("aiProvider").value || "openai";
-  const custom = provider === "custom";
-  $("aiBaseWrap").hidden = !custom;
-  $("aiApiWrap").hidden = !custom;
+  const providerEl = $("aiProvider");
   const model = $("aiModel");
+  if (!providerEl || !model) return;
+  const provider = providerEl.value || "openai";
+  const custom = provider === "custom";
+  const baseWrap = $("aiBaseWrap");
+  const apiWrap = $("aiApiWrap");
+  if (baseWrap) baseWrap.hidden = !custom;
+  if (apiWrap) apiWrap.hidden = !custom;
   if (!model.value.trim() || AI_KNOWN_MODELS.has(model.value.trim())) {
     model.value = AI_DEFAULTS[provider] || "";
   }
 }
 
 async function ensureAiOrigin() {
-  const provider = $("aiProvider").value || "openai";
-  const key = $("aiKey").value.trim();
+  const providerEl = $("aiProvider");
+  const keyEl = $("aiKey");
+  if (!providerEl || !keyEl) return;
+  const provider = providerEl.value || "openai";
+  const key = keyEl.value.trim();
   if (!key || provider !== "custom") return;
   let url;
   try {
@@ -168,6 +175,7 @@ async function load() {
   const themeInput = document.querySelector('input[name="theme"][value="' + theme + '"]');
   if (themeInput) themeInput.checked = true;
   pageTheme(theme);
+  $("hideTopPanel").checked = !!s.hideTopPanel;
   $("hideAds").checked = !!s.hideAds;
   $("hideHomeworkHelp").checked = !!s.hideHomeworkHelp;
   $("autoRateLessons").checked = s.autoRateLessons !== false;
@@ -183,14 +191,20 @@ async function load() {
   $("blur").value = String(blur);
   $("blurValue").textContent = String(blur);
   renderChecks(s.hiddenNav);
-  const providers = new Set(Object.keys(AI_DEFAULTS));
-  $("aiProvider").value = providers.has(s.aiProvider) ? s.aiProvider : "openai";
-  $("aiModel").value = s.aiModel || AI_DEFAULTS[$("aiProvider").value] || "";
-  $("aiKey").value = s.aiKey || "";
-  $("aiBaseUrl").value = s.aiBaseUrl || "";
-  $("aiApi").value = s.aiApi === "responses" || s.aiApi === "chat" ? s.aiApi : "auto";
-  $("aiBaseWrap").hidden = $("aiProvider").value !== "custom";
-  $("aiApiWrap").hidden = $("aiProvider").value !== "custom";
+  const aiProvider = $("aiProvider");
+  if (aiProvider) {
+    const providers = new Set(Object.keys(AI_DEFAULTS));
+    aiProvider.value = providers.has(s.aiProvider) ? s.aiProvider : "openai";
+    const aiModel = $("aiModel");
+    const aiKey = $("aiKey");
+    const aiBaseUrl = $("aiBaseUrl");
+    const aiApi = $("aiApi");
+    if (aiModel) aiModel.value = s.aiModel || AI_DEFAULTS[aiProvider.value] || "";
+    if (aiKey) aiKey.value = s.aiKey || "";
+    if (aiBaseUrl) aiBaseUrl.value = s.aiBaseUrl || "";
+    if (aiApi) aiApi.value = s.aiApi === "responses" || s.aiApi === "chat" ? s.aiApi : "auto";
+    syncAiFields();
+  }
   $("version").textContent = "v" + chrome.runtime.getManifest().version;
 }
 
@@ -198,24 +212,33 @@ function collect() {
   const hiddenNav = [...document.querySelectorAll("[data-nav]:checked")].map(
     (el) => el.dataset.nav
   );
-  return {
+  const data = {
     enabled: $("enabled").checked,
     autoHighlight: false,
     customLoginUI: $("customLoginUI").checked,
     journalTheme: $("journalTheme").checked,
     theme: (document.querySelector('input[name="theme"]:checked') || {}).value || "auto",
+    hideTopPanel: $("hideTopPanel").checked,
     hideAds: $("hideAds").checked,
     hideHomeworkHelp: $("hideHomeworkHelp").checked,
     autoRateLessons: $("autoRateLessons").checked,
     customBackground: pendingMedia ? "file" : customBackground,
     blur: Number($("blur").value),
     hiddenNav,
-    aiProvider: $("aiProvider").value || "openai",
-    aiModel: $("aiModel").value.trim(),
-    aiKey: $("aiKey").value.trim(),
-    aiBaseUrl: $("aiBaseUrl").value.trim(),
-    aiApi: $("aiApi").value === "responses" || $("aiApi").value === "chat" ? $("aiApi").value : "auto",
   };
+  const aiProvider = $("aiProvider");
+  if (aiProvider) {
+    const aiModel = $("aiModel");
+    const aiKey = $("aiKey");
+    const aiBaseUrl = $("aiBaseUrl");
+    const aiApi = $("aiApi");
+    data.aiProvider = aiProvider.value || "openai";
+    data.aiModel = aiModel ? aiModel.value.trim() : "";
+    data.aiKey = aiKey ? aiKey.value.trim() : "";
+    data.aiBaseUrl = aiBaseUrl ? aiBaseUrl.value.trim() : "";
+    data.aiApi = aiApi && (aiApi.value === "responses" || aiApi.value === "chat") ? aiApi.value : "auto";
+  }
+  return data;
 }
 
 function note(msg) {
@@ -264,7 +287,8 @@ $("bgClear").addEventListener("click", () => {
   note("Фон будет убран после сохранения");
 });
 
-$("aiProvider").addEventListener("change", syncAiFields);
+const aiProviderInput = $("aiProvider");
+if (aiProviderInput) aiProviderInput.addEventListener("change", syncAiFields);
 
 $("save").addEventListener("click", async () => {
   const next = collect();

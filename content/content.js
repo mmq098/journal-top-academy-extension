@@ -224,11 +224,40 @@
     if (rest > 0) ctx.drawImage(source, sourceW - 1, sourceH - 1, 1, 1, drawnRight, pad + viewH, rest, pad);
   }
 
+  function paintFullFrostCanvas(canvas, source, sourceW, sourceH) {
+    const blur = readBlur();
+    const pad = Math.ceil(blur * 3);
+    const viewW = window.innerWidth || 1;
+    const viewH = window.innerHeight || 1;
+    const destW = Math.max(1, Math.round(viewW + pad * 2));
+    const destH = Math.max(1, Math.round(viewH + pad * 2));
+    if (canvas.width !== destW || canvas.height !== destH) {
+      canvas.width = destW;
+      canvas.height = destH;
+    }
+    const ctx = canvas.getContext("2d", { alpha: false });
+    if (!ctx || !sourceW || !sourceH) return;
+    ctx.drawImage(source, pad, pad, viewW, viewH);
+    if (pad < 1) return;
+    ctx.drawImage(source, 0, 0, 1, sourceH, 0, pad, pad, viewH);
+    ctx.drawImage(source, sourceW - 1, 0, 1, sourceH, pad + viewW, pad, pad, viewH);
+    ctx.drawImage(source, 0, 0, sourceW, 1, pad, 0, viewW, pad);
+    ctx.drawImage(source, 0, sourceH - 1, sourceW, 1, pad, pad + viewH, viewW, pad);
+    ctx.drawImage(source, 0, 0, 1, 1, 0, 0, pad, pad);
+    ctx.drawImage(source, sourceW - 1, 0, 1, 1, pad + viewW, 0, pad, pad);
+    ctx.drawImage(source, 0, sourceH - 1, 1, 1, 0, pad + viewH, pad, pad);
+    ctx.drawImage(source, sourceW - 1, sourceH - 1, 1, 1, pad + viewW, pad + viewH, pad, pad);
+  }
+
   function paintSidebarVideo() {
     const video = document.querySelector("#je-bg-layer video");
-    const canvases = document.querySelectorAll("canvas.je-sidebar-frost-media");
-    if (!video || !canvases.length || video.readyState < 2 || !video.videoWidth) return;
-    canvases.forEach((canvas) => paintFrostCanvas(canvas, video, video.videoWidth, video.videoHeight));
+    if (!video || video.readyState < 2 || !video.videoWidth) return;
+    document.querySelectorAll(".sidebar canvas.je-sidebar-frost-media").forEach((canvas) => {
+      paintFrostCanvas(canvas, video, video.videoWidth, video.videoHeight);
+    });
+    document.querySelectorAll(".navbar.top-panel canvas.je-sidebar-frost-media").forEach((canvas) => {
+      paintFullFrostCanvas(canvas, video, video.videoWidth, video.videoHeight);
+    });
   }
 
   function ensureFrostLoop() {
@@ -277,22 +306,49 @@
     });
   }
 
+  let frostAlignBound = false;
+
+  function alignPanelFrost() {
+    document.querySelectorAll(".navbar.top-panel").forEach((panel) => {
+      if (!panel.querySelector(":scope > .je-sidebar-frost")) return;
+      const rect = panel.getBoundingClientRect();
+      panel.style.setProperty("--je-frost-x", rect.left + "px");
+      panel.style.setProperty("--je-frost-y", rect.top + "px");
+    });
+  }
+
+  function watchPanelFrost(panel) {
+    if (panel.dataset.jeFrostWatch || typeof ResizeObserver === "undefined") return;
+    panel.dataset.jeFrostWatch = "1";
+    const observer = new ResizeObserver(() => alignPanelFrost());
+    observer.observe(panel);
+  }
+
   function syncSidebarFrost(shown, kind) {
     const wantVideo = kind === "video" && !!shown;
-    document.querySelectorAll(".sidebar").forEach((sidebar) => {
-      let frost = sidebar.querySelector(":scope > .je-sidebar-frost");
+    document.querySelectorAll(".sidebar, .navbar.top-panel").forEach((host) => {
+      let frost = host.querySelector(":scope > .je-sidebar-frost");
       if (!shown) {
         if (frost) frost.remove();
+        host.style.removeProperty("--je-frost-x");
+        host.style.removeProperty("--je-frost-y");
         return;
       }
       if (!frost) {
         frost = document.createElement("div");
         frost.className = "je-sidebar-frost";
-        sidebar.insertBefore(frost, sidebar.firstChild);
+        host.insertBefore(frost, host.firstChild);
       }
       if (wantVideo) useVideoFrost(frost);
       else useStillFrost(frost, shown);
+      if (host.classList.contains("top-panel")) watchPanelFrost(host);
     });
+    alignPanelFrost();
+    if (!frostAlignBound) {
+      frostAlignBound = true;
+      window.addEventListener("scroll", alignPanelFrost, { passive: true, capture: true });
+      window.addEventListener("resize", alignPanelFrost);
+    }
     if (wantVideo) ensureFrostLoop();
     else stopFrostLoop();
   }
@@ -590,6 +646,7 @@
     html.classList.toggle("je-dark", on && settings.journalTheme !== false && resolvedTheme(settings) === "dark");
     html.classList.toggle("je-hide-ads", on && !!settings.hideAds);
     html.classList.toggle("je-hide-homework-help", on && !!settings.hideHomeworkHelp);
+    html.classList.toggle("je-hide-top-panel", on && !!settings.hideTopPanel);
     html.classList.toggle("je-auto-rate", on && settings.autoRateLessons !== false);
     ensureAutoRate();
     const blur = Number(settings.blur);

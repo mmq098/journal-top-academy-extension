@@ -49,8 +49,8 @@ html.je-custom-bg:not(.je-login-ui) .sidebar {
   z-index: 1049 !important;
   background-image: none !important;
   background-color: transparent !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.32) !important;
-  box-shadow: 10px 0 40px rgba(0, 0, 0, 0.18) !important;
+  border: none !important;
+  box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   transform: none !important;
@@ -66,8 +66,8 @@ html.je-custom-bg:not(.je-login-ui) .je-sidebar-frost {
 
 html.je-custom-bg:not(.je-login-ui) .je-sidebar-frost-media {
   position: absolute;
-  left: calc(var(--je-blur, 14px) * -3);
-  top: calc(var(--je-blur, 14px) * -3);
+  left: calc(var(--je-blur, 14px) * -3 - var(--je-frost-x, 0px));
+  top: calc(var(--je-blur, 14px) * -3 - var(--je-frost-y, 0px));
   filter: blur(var(--je-blur, 14px));
   pointer-events: none;
 }
@@ -402,17 +402,44 @@ html.je-custom-bg:not(.je-login-ui) .sidebar.active .sidebar-content::-webkit-sc
 
 html.je-theme:not(.je-login-ui) .top-panel {
   box-shadow: none !important;
-  border-bottom: 1px solid var(--je-line);
+  border: none !important;
 }
 
 html.je-custom-bg:not(.je-login-ui) .navbar.top-panel {
   position: relative;
+  isolation: isolate;
   z-index: 40 !important;
-  background: rgba(255, 255, 255, 0.28) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.45) !important;
+  background: transparent !important;
+  border: none !important;
   box-shadow: none !important;
-  backdrop-filter: blur(var(--je-blur, 14px));
-  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .navbar.top-panel > .je-sidebar-frost::after {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+html.je-custom-bg:not(.je-login-ui) .navbar.top-panel > :not(.je-sidebar-frost) {
+  position: relative;
+  z-index: 1;
+}
+
+html.je-custom-bg:not(.je-login-ui),
+html.je-custom-bg:not(.je-login-ui) body {
+  scrollbar-width: none;
+}
+
+html.je-custom-bg:not(.je-login-ui) body {
+  padding-right: 0 !important;
+}
+
+html.je-custom-bg:not(.je-login-ui)::-webkit-scrollbar,
+html.je-custom-bg:not(.je-login-ui) body::-webkit-scrollbar,
+html.je-custom-bg:not(.je-login-ui) .modal-scrollbar-measure::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
 }
 
 html.je-custom-bg:not(.je-login-ui) .wrap-counts {
@@ -755,6 +782,10 @@ html.je-hide-ads .top-panel__social {
 }
 
 html.je-hide-homework-help .homework-help {
+  display: none !important;
+}
+
+html.je-hide-top-panel .navbar.top-panel {
   display: none !important;
 }
 
@@ -2387,6 +2418,62 @@ html.je-custom-bg:not(.je-login-ui) .news-modal-content :is(p, div, span, li, ul
 html.je-custom-bg:not(.je-login-ui) .modal .big-news-container a,
 html.je-custom-bg:not(.je-login-ui) .news-modal-content a {
   color: #19c3e0 !important;
+}
+
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .announcement-modal .modal-content {
+  background: var(--je-card) !important;
+  border: 1px solid var(--je-line) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  color: var(--je-nav) !important;
+}
+
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .announcement-modal .modal-title {
+  color: var(--je-nav) !important;
+  font-weight: 700 !important;
+}
+
+html.je-theme:not(.je-login-ui):not(.je-custom-bg) .announcement-modal .btn-default {
+  background: var(--je-accent) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  width: 100% !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .announcement-modal .modal-content {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28) !important;
+  color: #fff !important;
+  backdrop-filter: blur(var(--je-blur, 14px));
+  -webkit-backdrop-filter: blur(var(--je-blur, 14px));
+}
+
+html.je-custom-bg:not(.je-login-ui) .announcement-modal .modal-body,
+html.je-custom-bg:not(.je-login-ui) .announcement-modal .modal-title {
+  background: transparent !important;
+  color: #fff !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .announcement-modal .btn-default {
+  background: #188194 !important;
+  border: none !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  width: 100% !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .announcement-modal .close-btn {
+  background: transparent !important;
+  border: none !important;
+}
+
+html.je-custom-bg:not(.je-login-ui) .announcement-modal .close-btn svg line {
+  stroke: #fff !important;
 }
 
 html.je-theme:not(.je-login-ui):not(.je-custom-bg) .feedback-section .feedback-col {
